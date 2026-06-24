@@ -1,17 +1,56 @@
 # Troubleshooting
 
-## `/api` opens the wrong place
+## Backend startet nicht
 
-The frontend proxy should redirect `/api` to `/api/docs`.
+### Typische Ursache: `ARMM_SECRET_KEY`
 
-## Discord links point to the wrong domain
+Wenn der Backend-Container in `production` startet und `ARMM_SECRET_KEY` fehlt oder noch ein Platzhalter ist, bricht der Start absichtlich ab.
 
-Set `ARMM_PUBLIC_URL` explicitly in `.env`.
+## `/api` oder Swagger verhält sich falsch
 
-## Scheduler times are wrong
+Prüfen:
 
-Check `ARMM_SCHEDULER_TIMEZONE`.
+- Reverse-Proxy-Routing
+- dass die öffentliche Domain wirklich auf den Frontend-Container zeigt
+- dass `/api` über das Frontend und nicht direkt am Backend hängt
 
-## Backend does not start in production
+## Discord-Link zeigt falsche Domain
 
-Verify that `ARMM_SECRET_KEY` is set to a real secret and not left at a placeholder value.
+Prüfen:
+
+- `ARMM_PUBLIC_URL`
+
+## Scheduler-Zeiten passen nicht
+
+Prüfen:
+
+- `ARMM_SCHEDULER_TIMEZONE`
+- Server-/Containerzeit nicht mit Scheduler-Zeitzone verwechseln
+
+## Keine Discord-Benachrichtigung trotz Update
+
+Prüfen:
+
+- Webhook aktiv?
+- richtiges Modset am Webhook ausgewählt?
+- Update trat in einem automatischen Lauf auf oder nur bei manueller Aktion?
+- wurde dieselbe `latest_version` eventuell bereits früher gemeldet?
+
+## `/api/auth/me` gibt 502
+
+Typischer Zusammenhang:
+
+- Frontend läuft
+- Backend ist down oder nicht erreichbar
+- Frontend kann den API-Upstream nicht erreichen
+
+Dann zuerst Backend-Logs prüfen.
+
+## Nützliche Kommandos
+
+```bash
+docker compose ps
+docker compose logs backend --tail=200
+docker compose logs frontend --tail=200
+docker compose logs db --tail=200
+```
