@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Architecture and Components]]
 - [[Requirements]]
+- [[Environment Variables]]
 - [[Deployment with Docker Compose]]
 - [[Traefik and Reverse Proxy]]
 - [[Initial Setup After First Start]]

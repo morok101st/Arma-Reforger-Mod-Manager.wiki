@@ -8,14 +8,27 @@ If you want to deploy ARMM from scratch, use this order:
 
 1. [[Architecture and Components]]
 2. [[Requirements]]
-3. [[Deployment with Docker Compose]]
-4. [[Traefik and Reverse Proxy]]
-5. [[Initial Setup After First Start]]
-6. [[Operations and Maintenance]]
-7. [[Modsets and Workflow]]
-8. [[Discord Webhooks]]
-9. [[Backup and Recovery]]
-10. [[Troubleshooting]]
+3. [[Environment Variables]]
+4. [[Deployment with Docker Compose]]
+5. [[Traefik and Reverse Proxy]]
+6. [[Initial Setup After First Start]]
+7. [[Operations and Maintenance]]
+8. [[Modsets and Workflow]]
+9. [[Discord Webhooks]]
+10. [[Backup and Recovery]]
+11. [[Troubleshooting]]
+
+## Source of truth
+
+This wiki is aligned to the **repository code and tracked example files**.
+
+For deployment-related defaults, the authoritative references are:
+
+- `.env.example`
+- `docker-compose.example.yml`
+- `README.md`
+
+Local productive files such as a real `.env` or a local productive `docker-compose.yml` are **not** the documentation baseline for this wiki.
 
 ## Functional scope
 

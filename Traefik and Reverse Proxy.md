@@ -2,6 +2,14 @@
 
 This chapter focuses on the reverse proxy layer used by the example deployment.
 
+## Important alignment rule
+
+This page is based on the tracked repository file:
+
+- `docker-compose.example.yml`
+
+If your productive routing differs, your local deployment may still work, but this wiki intentionally describes the tracked example structure first.
+
 ## Why Traefik matters here
 
 ARMM is designed so that the **frontend container** is the public entry point.
@@ -22,9 +30,9 @@ Public path behavior should look like this:
 - `/api` -> redirected by frontend to `/api/docs`
 - `/api/...` -> proxied internally to backend
 
-## Network requirement
+## Network requirement from the example compose
 
-The example compose expects an external network named:
+The tracked `docker-compose.example.yml` expects an external network named:
 
 - `traefik_default`
 
@@ -33,15 +41,19 @@ The frontend joins:
 - `default`
 - `traefik_default`
 
-## Example Traefik labels in the frontend service
+## Current example labels in the tracked compose file
 
-The example compose includes labels such as:
+The frontend service currently includes these labels:
 
 - `traefik.enable=true`
+- `traefik.docker.network=traefik_default`
 - `traefik.http.routers.armm.entrypoints=websecure`
-- `traefik.http.routers.armm.rule=Host(...)`
+- `traefik.http.routers.armm.rule=Host(`armm.example.com`)`
 - `traefik.http.services.armm.loadbalancer.server.port=8080`
 - `traefik.http.routers.armm.tls=true`
+- `traefik.http.routers.armm.tls.certresolver=production`
+- `traefik.http.routers.armm.tls.domains[0].main=example.com`
+- `traefik.http.routers.armm.tls.domains[0].sans=*.example.com`
 
 ## What you must adapt
 
@@ -51,17 +63,20 @@ At minimum, review and change:
 - TLS domains
 - certificate resolver
 
-Example areas:
+## Step-by-step Traefik adaptation
 
-- `traefik.http.routers.armm.rule=Host(`armm.example.com`)`
-- `traefik.http.routers.armm.tls.domains[0].main=example.com`
-- `traefik.http.routers.armm.tls.domains[0].sans=*.example.com`
+1. confirm the external network exists
+2. confirm Traefik is attached to that network
+3. change the `Host(...)` rule to your real domain
+4. change TLS domains to your real certificate scope
+5. confirm Traefik serves the frontend container on port `8080`
+6. test `/`, `/api/health`, and `/api/docs`
 
 ## HTTP to HTTPS
 
-Your Traefik configuration should redirect HTTP to HTTPS.
+Your Traefik setup should redirect HTTP to HTTPS.
 
-Without this, you can easily end up validating the wrong behavior at the wrong origin.
+Without this, you can easily validate the wrong behavior on the wrong origin.
 
 ## Common proxy mistakes
 

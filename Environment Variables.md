@@ -1,0 +1,132 @@
+# Environment Variables
+
+This page reflects the variables currently present in the tracked repository file:
+
+- `.env.example`
+
+## Important rule
+
+For documentation purposes, treat `.env.example` as the repo-side source of truth for supported deployment variables.
+
+A local production `.env` may contain real secrets or environment-specific overrides, but it is not the baseline for this wiki.
+
+## Current variables from `.env.example`
+
+### `ARMM_ENV`
+
+- Default in `.env.example`: `production`
+- Purpose:
+  - controls production vs. development behavior
+  - enables production security checks such as strict secret validation
+
+### `ARMM_SECRET_KEY`
+
+- Example value: `change-me-long-random-secret`
+- Purpose:
+  - signs session cookies
+  - protects session integrity
+  - is also relevant for decrypting stored Discord webhook URLs
+- Production note:
+  - must be replaced with a real unique secret
+  - startup fails in production if this value is still insecure
+
+### `ARMM_ADMIN_USERNAME`
+
+- Example value: `admin`
+- Purpose:
+  - bootstrap admin username at startup
+
+### `ARMM_ADMIN_PASSWORD`
+
+- Example value: `change-me-admin-password`
+- Purpose:
+  - bootstrap admin password at startup
+- Production note:
+  - must be replaced before real use
+
+### `ARMM_PUBLIC_URL`
+
+- Example value: `https://armm.example.com`
+- Purpose:
+  - public application URL
+  - used for Discord deep links back into ARMM
+
+### `POSTGRES_DB`
+
+- Example value: `armm`
+- Purpose:
+  - database name used by PostgreSQL
+
+### `POSTGRES_USER`
+
+- Example value: `armm`
+- Purpose:
+  - database user for PostgreSQL
+
+### `POSTGRES_PASSWORD`
+
+- Example value: `change-me-db-password`
+- Purpose:
+  - database password for PostgreSQL
+- Production note:
+  - must be replaced
+
+### `DATABASE_URL`
+
+- Example value:
+  - `postgresql+psycopg://armm:change-me-db-password@db:5432/armm`
+- Purpose:
+  - SQLAlchemy/Backend connection string to PostgreSQL
+- Important:
+  - must stay consistent with `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`
+
+### `WORKSHOP_BASE_URL`
+
+- Example value:
+  - `https://reforger.armaplatform.com/workshop`
+- Purpose:
+  - base URL used by the backend scraper for Workshop data
+
+### `ARMM_SCHEDULER_TIMEZONE`
+
+- Example value: `Europe/Berlin`
+- Purpose:
+  - deployment timezone used for scheduled automatic runs
+- Behavior:
+  - ARMM runs automatic checks at `10:00` and `19:00` in this timezone
+
+### `ARMM_IMAGE_TAG`
+
+- Current example value: `0.1.5`
+- Purpose:
+  - selects the backend and frontend GHCR image tag in `docker-compose.example.yml`
+- Note:
+  - this value can change with future releases
+
+### `CORS_ORIGINS`
+
+- Example value:
+  - `https://armm.example.com,http://localhost:5173,http://127.0.0.1:5173`
+- Purpose:
+  - allowed frontend origins for backend CORS handling
+- Production note:
+  - must match your real frontend origin(s)
+
+## Variables used by `docker-compose.example.yml`
+
+The example compose file consumes the same variable set and maps them into the containers.
+
+In addition:
+
+- backend and frontend images are selected through `ARMM_IMAGE_TAG`
+- backend enforces `ARMM_SECRET_KEY` via compose substitution (`:?ARMM_SECRET_KEY must be set`)
+
+## Recommendation
+
+When documenting or reviewing deployments, always compare:
+
+1. `.env.example`
+2. `docker-compose.example.yml`
+3. the actual productive `.env`
+
+in that order.
