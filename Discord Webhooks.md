@@ -1,87 +1,83 @@
 # Discord Webhooks
 
-## Ziel
+## Goal
 
-Discord-Webhooks dienen dazu, Update-Benachrichtigungen ohne Codeänderung aus der Admin-Oberfläche zu verwalten.
+Discord webhooks allow update notifications to be managed through the admin UI without touching code.
 
-## Verwaltung
+## Management
 
-Im Admin-Bereich können Webhooks:
+In the admin area, webhooks can be:
 
-- erstellt
-- bearbeitet
-- deaktiviert
-- gelöscht
-- getestet
+- created
+- edited
+- disabled
+- deleted
+- tested
 
-werden.
+## Modset scope
 
-## Modset-Zuordnung
+Each webhook can be limited to selected modsets.
 
-Jeder Webhook kann auf bestimmte Modsets eingeschränkt werden.
+This matters when:
 
-Das ist wichtig, wenn:
+- multiple users work with different modsets
+- not every modset should generate notifications
 
-- mehrere Nutzer mit unterschiedlichen Modsets arbeiten
-- nicht jedes Modset Benachrichtigungen erzeugen soll
+## Delivery behavior
 
-## Versandlogik
+### When alerts are sent
 
-### Wann gesendet wird
+Only during scheduled automatic runs.
 
-Nur bei automatischen Scheduler-Läufen.
+Not during:
 
-Nicht bei:
+- manual refresh
+- manual installed-version changes
+- simply adding a mod through the UI
 
-- manuellem Refresh
-- manueller Versionsänderung
-- reinem Hinzufügen eines Mods durch UI-Aktion
-
-### Wann genau
+### Scheduled times
 
 - `10:00`
 - `19:00`
 
 in `ARMM_SCHEDULER_TIMEZONE`
 
-### Deduplizierung
+### Deduplication
 
-Ein Alert wird pro Kombination aus:
+An alert is sent only once per combination of:
 
-- Webhook
-- Modset
-- Mod
+- webhook
+- modset
+- mod
 - `latest_version`
 
-nur einmal gesendet.
+## Notification content
 
-## Inhalt der Benachrichtigung
+A typical notification contains:
 
-Die Nachricht enthält typischerweise:
+- mod name
+- mod ID
+- modset
+- installed version
+- latest version
+- Workshop link
+- direct link back into ARMM
 
-- Modname
-- Mod-ID
-- Modset
-- Installed-Version
-- Latest-Version
-- Workshop-Link
-- direkten Link zurück in ARMM
+## Important requirement for correct links
 
-## Wichtige Voraussetzung für korrekte Links
+Set in `.env`:
 
-Setze in `.env`:
+- `ARMM_PUBLIC_URL=https://your-domain`
 
-- `ARMM_PUBLIC_URL=https://deine-domain`
+Without this, Discord links can fall back to the wrong public address.
 
-Ohne diesen Wert können Discord-Links auf einen falschen Fallback zeigen.
+## Security
 
-## Sicherheit
+Discord webhooks are secrets.
 
-Discord-Webhooks sind Secrets.
+Important points:
 
-Wichtig:
-
-- nur Admins verwalten sie
-- URLs werden serverseitig verschlüsselt gespeichert
-- bei Exposure rotieren
-- wenn `ARMM_SECRET_KEY` geändert wird, müssen vorhandene Webhooks neu gespeichert werden
+- only admins can manage them
+- URLs are stored encrypted server-side
+- rotate them if exposed
+- if `ARMM_SECRET_KEY` changes, existing webhook entries must be saved again

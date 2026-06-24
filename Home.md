@@ -1,33 +1,37 @@
 # ARMM Wiki
 
-Dieses Wiki beschreibt den **praktischen Betrieb** von **Arma Reforger Mod Manager (ARMM)**.
+This wiki documents the **practical operation** of **Arma Reforger Mod Manager (ARMM)**.
 
-## Einstieg
+## Recommended reading order
 
-Wenn du die Anwendung neu deployen willst, arbeite in dieser Reihenfolge:
+If you want to deploy ARMM from scratch, use this order:
 
-1. [[Architektur und Komponenten]]
-2. [[Voraussetzungen]]
-3. [[Deployment mit Docker Compose]]
-4. [[Erstkonfiguration nach dem Start]]
-5. [[Betrieb und Wartung]]
-6. [[Discord Webhooks]]
-7. [[Backup und Recovery]]
-8. [[Troubleshooting]]
+1. [[Architecture and Components]]
+2. [[Requirements]]
+3. [[Deployment with Docker Compose]]
+4. [[Traefik and Reverse Proxy]]
+5. [[Initial Setup After First Start]]
+6. [[Operations and Maintenance]]
+7. [[Modsets and Workflow]]
+8. [[Discord Webhooks]]
+9. [[Backup and Recovery]]
+10. [[Troubleshooting]]
 
-## Was ARMM fachlich macht
+## Functional scope
 
-- Tracks Workshop-Mods anhand der Mod-ID
-- verwaltet Mods pro Modset
-- vergleicht `Installed Version` gegen `Latest Version`
-- verfolgt Dependencies und `Required by`
-- kennt den Zustand `No installed version`
-- kann Discord-Benachrichtigungen für Updates senden
-- führt Audit-Logs und Modset-Aktivitätshistorie
+ARMM:
 
-## Wichtige Betriebsprinzipien
+- tracks Workshop mods by mod ID
+- manages mods per modset
+- compares `Installed Version` against `Latest Version`
+- tracks dependencies and `Required by`
+- supports the `No installed version` state
+- can send Discord notifications for updates
+- maintains audit logs and modset activity history
 
-- Modsets sind benutzerbezogen und können optional `shared` sein
-- automatische Update-Prüfungen laufen **zweimal täglich**
-- Discord-Update-Benachrichtigungen werden **nur** aus diesen automatischen Läufen versendet
-- produktive `.env` und produktive `docker-compose.yml` bleiben **lokal** und gehören nicht ins Repo
+## Important operating principles
+
+- modsets are user-scoped and can optionally be `shared`
+- automatic update checks run **twice per day**
+- Discord update notifications are only emitted from those automatic runs
+- productive `.env` and productive `docker-compose.yml` remain **local** and must not be committed

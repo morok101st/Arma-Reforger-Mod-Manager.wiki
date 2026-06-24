@@ -1,52 +1,52 @@
 # Troubleshooting
 
-## Backend startet nicht
+## Backend does not start
 
-### Typische Ursache: `ARMM_SECRET_KEY`
+### Typical reason: `ARMM_SECRET_KEY`
 
-Wenn der Backend-Container in `production` startet und `ARMM_SECRET_KEY` fehlt oder noch ein Platzhalter ist, bricht der Start absichtlich ab.
+If the backend container runs in `production` and `ARMM_SECRET_KEY` is missing or still a placeholder, startup fails intentionally.
 
-## `/api` oder Swagger verhält sich falsch
+## `/api` or Swagger behaves incorrectly
 
-Prüfen:
+Check:
 
-- Reverse-Proxy-Routing
-- dass die öffentliche Domain wirklich auf den Frontend-Container zeigt
-- dass `/api` über das Frontend und nicht direkt am Backend hängt
+- reverse proxy routing
+- that the public domain really points to the frontend container
+- that `/api` is routed through the frontend and not directly to the backend
 
-## Discord-Link zeigt falsche Domain
+## Discord link points to the wrong domain
 
-Prüfen:
+Check:
 
 - `ARMM_PUBLIC_URL`
 
-## Scheduler-Zeiten passen nicht
+## Scheduler times are wrong
 
-Prüfen:
+Check:
 
 - `ARMM_SCHEDULER_TIMEZONE`
-- Server-/Containerzeit nicht mit Scheduler-Zeitzone verwechseln
+- do not confuse server/container time with scheduler timezone interpretation
 
-## Keine Discord-Benachrichtigung trotz Update
+## No Discord notification despite an update
 
-Prüfen:
+Check:
 
-- Webhook aktiv?
-- richtiges Modset am Webhook ausgewählt?
-- Update trat in einem automatischen Lauf auf oder nur bei manueller Aktion?
-- wurde dieselbe `latest_version` eventuell bereits früher gemeldet?
+- is the webhook active?
+- is the correct modset selected on the webhook?
+- did the update occur in an automatic run or only during a manual action?
+- was the same `latest_version` already notified earlier?
 
-## `/api/auth/me` gibt 502
+## `/api/auth/me` returns `502`
 
-Typischer Zusammenhang:
+Typical pattern:
 
-- Frontend läuft
-- Backend ist down oder nicht erreichbar
-- Frontend kann den API-Upstream nicht erreichen
+- frontend is up
+- backend is down or unreachable
+- frontend cannot reach the backend upstream
 
-Dann zuerst Backend-Logs prüfen.
+In that case, inspect backend logs first.
 
-## Nützliche Kommandos
+## Useful commands
 
 ```bash
 docker compose ps
