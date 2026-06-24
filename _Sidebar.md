@@ -10,5 +10,6 @@
 - [[Operations and Maintenance]]
 - [[Modsets and Workflow]]
 - [[Discord Webhooks]]
+- [[API and Automation]]
 - [[Backup and Recovery]]
 - [[Troubleshooting]]

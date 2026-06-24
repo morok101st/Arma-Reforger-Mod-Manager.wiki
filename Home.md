@@ -15,8 +15,9 @@ If you want to deploy ARMM from scratch, use this order:
 7. [[Operations and Maintenance]]
 8. [[Modsets and Workflow]]
 9. [[Discord Webhooks]]
-10. [[Backup and Recovery]]
-11. [[Troubleshooting]]
+10. [[API and Automation]]
+11. [[Backup and Recovery]]
+12. [[Troubleshooting]]
 
 ## Source of truth
 
