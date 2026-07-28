@@ -48,6 +48,15 @@ A modset can be exported as JSON.
 
 Only mods with a defined installed version are included in the export.
 
+The Modsets page shows an export-order preview for the currently selected modset below the modset list.
+
+The preview includes:
+
+- order value
+- mod name
+- mod ID
+- installed version
+
 ## Export load order
 
 Arma Reforger uses the order of entries in the exported `mods` array as the server load order.
@@ -69,3 +78,5 @@ Example:
 ```
 
 The normal mod list sorting is for browsing. The exported JSON always uses the stored export load order.
+
+The export-order preview uses the same ordering as the generated JSON, so it can be used to check the effective server load order before exporting.

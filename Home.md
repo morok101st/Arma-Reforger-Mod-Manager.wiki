@@ -41,6 +41,7 @@ ARMM:
 - tracks dependencies and `Required by`
 - supports the `No installed version` state
 - controls export load order per modset with a numeric `load_order`
+- previews the selected modset's export order before downloading the JSON
 - can send Discord notifications for updates
 - maintains audit logs and modset activity history
 
