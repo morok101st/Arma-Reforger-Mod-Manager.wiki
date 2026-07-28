@@ -47,3 +47,25 @@ Rules:
 A modset can be exported as JSON.
 
 Only mods with a defined installed version are included in the export.
+
+## Export load order
+
+Arma Reforger uses the order of entries in the exported `mods` array as the server load order.
+
+ARMM stores a numeric export load order per tracked mod in each modset:
+
+- default value is `500`
+- lower values load earlier
+- higher values load later
+- duplicate values are allowed
+- duplicate values fall back to mod name and mod ID for stable ordering
+
+Example:
+
+```text
+100  Framework
+500  Regular content mod
+510  Override or "load last" mod
+```
+
+The normal mod list sorting is for browsing. The exported JSON always uses the stored export load order.

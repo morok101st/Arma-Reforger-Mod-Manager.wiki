@@ -76,6 +76,8 @@ User management, Discord webhook management, and the central audit log require a
 - `POST /api/mods/{mod_id}/refresh`
 - `POST /api/refresh`
 
+`PATCH /api/mods/{mod_id}` accepts `load_order` to control export order for the selected modset. The default value is `500`; lower values load earlier and higher values load later.
+
 ## Modsets
 
 - `GET /api/modsets`
@@ -86,6 +88,8 @@ User management, Discord webhook management, and the central audit log require a
 - `POST /api/modsets/{modset_id}/duplicate`
 - `GET /api/modsets/{modset_id}/export`
 - `GET /api/modsets/{modset_id}/activity`
+
+`GET /api/modsets/{modset_id}/export` keeps the existing JSON entry shape but orders the array by each tracked mod's `load_order`, then by mod name and mod ID.
 
 ## Admin
 
