@@ -97,7 +97,7 @@ A local production `.env` may contain real secrets or environment-specific overr
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `0.1.5`
+- Current example value: `0.1.6`
 - Purpose:
   - selects the backend and frontend GHCR image tag in `docker-compose.example.yml`
 - Note:
@@ -112,6 +112,58 @@ A local production `.env` may contain real secrets or environment-specific overr
 - Production note:
   - must match your real frontend origin(s)
 
+### `OIDC_ENABLED`
+
+- Example value: `false`
+- Purpose:
+  - enables optional OIDC login alongside local login
+
+### `OIDC_ISSUER_URL`
+
+- Example value: empty
+- Purpose:
+  - OIDC issuer base URL used for discovery at `/.well-known/openid-configuration`
+
+### `OIDC_CLIENT_ID`
+
+- Example value: empty
+- Purpose:
+  - client ID registered at the OIDC provider
+
+### `OIDC_CLIENT_SECRET`
+
+- Example value: empty
+- Purpose:
+  - client secret registered at the OIDC provider
+- Production note:
+  - treat this as a secret
+
+### `OIDC_REDIRECT_URI`
+
+- Example value: empty
+- Purpose:
+  - optional explicit callback URL
+- Default behavior:
+  - if empty, ARMM derives `https://<ARMM_PUBLIC_URL>/api/auth/oidc/callback`
+
+### `OIDC_SCOPES`
+
+- Example value: `openid email profile`
+- Purpose:
+  - scopes requested during OIDC login
+
+### `OIDC_USERNAME_CLAIM`
+
+- Example value: `preferred_username`
+- Purpose:
+  - claim used as preferred ARMM username for auto-created OIDC users
+
+### `OIDC_EMAIL_CLAIM`
+
+- Example value: `email`
+- Purpose:
+  - claim stored as optional email metadata for OIDC users
+
 ## Variables used by `docker-compose.example.yml`
 
 The example compose file consumes the same variable set and maps them into the containers.
@@ -120,6 +172,7 @@ In addition:
 
 - backend and frontend images are selected through `ARMM_IMAGE_TAG`
 - backend enforces `ARMM_SECRET_KEY` via compose substitution (`:?ARMM_SECRET_KEY must be set`)
+- OIDC settings are passed into the backend container but remain disabled unless `OIDC_ENABLED=true`
 
 ## Recommendation
 

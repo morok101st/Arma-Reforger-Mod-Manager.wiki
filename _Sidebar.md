@@ -10,6 +10,7 @@
 - [[Operations and Maintenance]]
 - [[Modsets and Workflow]]
 - [[Discord Webhooks]]
+- [[OIDC Login]]
 - [[API and Automation]]
 - [[Backup and Recovery]]
 - [[Troubleshooting]]

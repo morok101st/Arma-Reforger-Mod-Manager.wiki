@@ -1,0 +1,61 @@
+# OIDC Login
+
+OIDC login is optional. Local username/password login remains available and should be kept as an operational fallback.
+
+## Behavior
+
+- OIDC is disabled unless `OIDC_ENABLED=true`.
+- Unknown OIDC users are auto-created as regular `user` accounts.
+- Admin permissions are assigned inside ARMM after the user exists.
+- ARMM uses `issuer + subject` as the stable OIDC identity.
+- Existing local users are not auto-linked by matching email address.
+- If the preferred username is already taken, ARMM creates a unique suffixed username.
+
+## Required provider setup
+
+Register an OIDC client at your identity provider.
+
+Use this redirect URI unless `OIDC_REDIRECT_URI` is explicitly configured:
+
+```text
+https://<your-domain>/api/auth/oidc/callback
+```
+
+The default scopes are:
+
+```text
+openid email profile
+```
+
+## Required `.env` values
+
+```env
+OIDC_ENABLED=true
+OIDC_ISSUER_URL=https://identity.example.com/realms/armm
+OIDC_CLIENT_ID=armm
+OIDC_CLIENT_SECRET=change-me-client-secret
+ARMM_PUBLIC_URL=https://armm.example.com
+```
+
+Optional overrides:
+
+```env
+OIDC_REDIRECT_URI=
+OIDC_SCOPES=openid email profile
+OIDC_USERNAME_CLAIM=preferred_username
+OIDC_EMAIL_CLAIM=email
+```
+
+## Logout behavior
+
+ARMM logout clears the local signed ARMM session cookie.
+
+It does not perform OIDC single logout in the first implementation. The user may still have an active session at the identity provider and may be signed in again without entering credentials when clicking the OIDC login button.
+
+## Security notes
+
+- Keep local admin login available as fallback.
+- Treat `OIDC_CLIENT_SECRET` as a secret.
+- Use HTTPS at the reverse proxy.
+- Ensure `ARMM_PUBLIC_URL` exactly matches the externally reachable URL.
+- Do not rely on email address as the account identity; ARMM uses OIDC issuer and subject.

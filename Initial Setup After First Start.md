@@ -34,3 +34,14 @@ Useful first test:
 - create webhook in the UI
 - send test message
 - verify modset selection
+
+## 5. Enable OIDC only if needed
+
+OIDC is optional and disabled by default.
+
+If enabled:
+
+- keep the bootstrap admin/local login available as fallback
+- register the ARMM callback URL at the provider
+- let the first OIDC users sign in
+- assign admin roles inside ARMM only after the users exist

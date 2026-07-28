@@ -30,6 +30,7 @@ At minimum, set or verify these values:
 - `DATABASE_URL`
 - `CORS_ORIGINS`
 - `ARMM_IMAGE_TAG`
+- optional OIDC variables if OIDC login should be enabled
 
 For a detailed explanation of each variable, see [[Environment Variables]].
 
@@ -49,8 +50,16 @@ POSTGRES_PASSWORD=change-me-db-password
 DATABASE_URL=postgresql+psycopg://armm:change-me-db-password@db:5432/armm
 WORKSHOP_BASE_URL=https://reforger.armaplatform.com/workshop
 ARMM_SCHEDULER_TIMEZONE=Europe/Berlin
-ARMM_IMAGE_TAG=0.1.5
+ARMM_IMAGE_TAG=0.1.6
 CORS_ORIGINS=https://armm.example.com,http://localhost:5173,http://127.0.0.1:5173
+OIDC_ENABLED=false
+OIDC_ISSUER_URL=
+OIDC_CLIENT_ID=
+OIDC_CLIENT_SECRET=
+OIDC_REDIRECT_URI=
+OIDC_SCOPES=openid email profile
+OIDC_USERNAME_CLAIM=preferred_username
+OIDC_EMAIL_CLAIM=email
 ```
 
 You should treat these as examples, not as production-ready values.
@@ -62,9 +71,9 @@ The tracked `docker-compose.example.yml` currently defines:
 - `db`
   - `postgres:16-alpine`
 - `backend`
-  - `ghcr.io/morok101st/armm-backend:${ARMM_IMAGE_TAG:-0.1.5}`
+  - `ghcr.io/morok101st/armm-backend:${ARMM_IMAGE_TAG:-0.1.6}`
 - `frontend`
-  - `ghcr.io/morok101st/armm-frontend:${ARMM_IMAGE_TAG:-0.1.5}`
+  - `ghcr.io/morok101st/armm-frontend:${ARMM_IMAGE_TAG:-0.1.6}`
 
 That means the example deployment is GHCR-based and does not build locally.
 
@@ -121,3 +130,13 @@ Check:
 
 - outbound internet access from the server
 - correct `ARMM_IMAGE_TAG`
+
+## Optional OIDC
+
+OIDC is disabled by default. To enable it, configure the provider variables in `.env` and register this callback URL at the provider:
+
+```text
+https://<your-domain>/api/auth/oidc/callback
+```
+
+See [[OIDC Login]] for the full behavior and security notes.

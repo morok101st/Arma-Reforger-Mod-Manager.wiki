@@ -15,9 +15,10 @@ If you want to deploy ARMM from scratch, use this order:
 7. [[Operations and Maintenance]]
 8. [[Modsets and Workflow]]
 9. [[Discord Webhooks]]
-10. [[API and Automation]]
-11. [[Backup and Recovery]]
-12. [[Troubleshooting]]
+10. [[OIDC Login]]
+11. [[API and Automation]]
+12. [[Backup and Recovery]]
+13. [[Troubleshooting]]
 
 ## Source of truth
 
@@ -42,6 +43,7 @@ ARMM:
 - supports the `No installed version` state
 - controls export load order per modset with a numeric `load_order`
 - previews the selected modset's export order before downloading the JSON
+- supports optional OIDC login alongside local login
 - can send Discord notifications for updates
 - maintains audit logs and modset activity history
 
