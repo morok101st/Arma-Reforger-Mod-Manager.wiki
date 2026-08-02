@@ -21,6 +21,8 @@ Use this redirect URI unless `OIDC_REDIRECT_URI` is explicitly configured:
 https://<your-domain>/api/auth/oidc/callback
 ```
 
+No logout callback URL is required for the current ARMM implementation.
+
 The default scopes are:
 
 ```text
@@ -52,10 +54,13 @@ ARMM logout clears the local signed ARMM session cookie.
 
 It does not perform OIDC single logout in the first implementation. The user may still have an active session at the identity provider and may be signed in again without entering credentials when clicking the OIDC login button.
 
+For Authentik and similar providers, configure only the redirect URI above. Do not configure an ARMM logout callback URL unless a future ARMM version explicitly adds RP-initiated logout.
+
 ## Security notes
 
 - Keep local admin login available as fallback.
 - Treat `OIDC_CLIENT_SECRET` as a secret.
 - Use HTTPS at the reverse proxy.
 - Ensure `ARMM_PUBLIC_URL` exactly matches the externally reachable URL.
+- ARMM validates ID tokens against the exact issuer returned by OIDC discovery.
 - Do not rely on email address as the account identity; ARMM uses OIDC issuer and subject.
