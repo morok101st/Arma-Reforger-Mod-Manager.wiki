@@ -97,7 +97,7 @@ A local production `.env` may contain real secrets or environment-specific overr
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `0.2.2`
+- Current example value: `0.2.3`
 - Purpose:
   - selects the backend and frontend GHCR image tag in `docker-compose.example.yml`
 - Note:
