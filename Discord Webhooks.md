@@ -27,7 +27,7 @@ This matters when:
 
 ### When alerts are sent
 
-Only during scheduled automatic runs.
+Only during scheduled automatic runs. These scheduled runs use Workshop scraping only and do not trigger Reforger CLI metadata probes.
 
 Not during:
 

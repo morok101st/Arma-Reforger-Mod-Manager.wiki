@@ -97,7 +97,7 @@ A local production `.env` may contain real secrets or environment-specific overr
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `0.1.6`
+- Current example value: `0.2.2`
 - Purpose:
   - selects the backend and frontend GHCR image tag in `docker-compose.example.yml`
 - Note:
@@ -170,9 +170,11 @@ The example compose file consumes the same variable set and maps them into the c
 
 In addition:
 
-- backend and frontend images are selected through `ARMM_IMAGE_TAG`
+- backend, frontend, and reforger-cli images are selected through `ARMM_IMAGE_TAG`
 - backend enforces `ARMM_SECRET_KEY` via compose substitution (`:?ARMM_SECRET_KEY must be set`)
 - OIDC settings are passed into the backend container but remain disabled unless `OIDC_ENABLED=true`
+- the `reforger-cli` service also uses fixed compose-side defaults for `REFORGER_INSTALL_DIR`, `REFORGER_METADATA_PORT`, `REFORGER_METADATA_TIMEOUT_SECONDS`, `REFORGER_METADATA_SETTLE_SECONDS`, `REFORGER_METADATA_POLL_SECONDS`, `REFORGER_UPDATE_TIMEOUT_SECONDS`, `REFORGER_UPDATE_ON_START`, `REFORGER_KEEP_WORKDIR`, and `REFORGER_WORKDIR`
+- `REFORGER_SERVER_APPID` can override the default Steam app ID `1874900` used by the `reforger-cli` service
 
 ## Recommendation
 

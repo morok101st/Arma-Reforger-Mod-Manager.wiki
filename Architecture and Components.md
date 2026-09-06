@@ -1,6 +1,6 @@
 # Architecture and Components
 
-In the standard deployment, ARMM consists of three technical core components plus a reverse proxy in front of them.
+In the standard deployment, ARMM consists of four application components plus a reverse proxy in front of them.
 
 ## Components
 
@@ -37,7 +37,19 @@ In the standard deployment, ARMM consists of three technical core components plu
   - changelog/version history
   - encrypted Discord webhook targets
 
-### 4. Reverse proxy
+### 4. Reforger metadata service
+
+- Container: `armm-reforger-cli`
+- Base: Debian with SteamCMD and the Arma Reforger Dedicated Server tooling
+- Responsibilities:
+  - install or update the Arma Reforger Dedicated Server into the `reforger-server-data` Docker volume
+  - expose an internal metadata API on `http://reforger-cli:8081`
+  - run short headless metadata probes and read generated `ServerData.json` files
+  - return reliable latest-version data for manual refresh flows
+
+The service is internal-only. It is not published through Traefik and should not be exposed to the internet.
+
+### 5. Reverse proxy
 
 - Example setup: Traefik
 - Responsibilities:
@@ -52,6 +64,7 @@ In the standard deployment, ARMM consists of three technical core components plu
 3. Frontend serves the application shell
 4. Requests to `/api/...` are proxied internally from frontend to backend
 5. Backend persists state in PostgreSQL
+6. For manual reliable mod refreshes, the backend can call `reforger-cli` internally
 
 ## Scheduler
 
@@ -60,9 +73,9 @@ The backend scheduler performs automatic Workshop checks **twice per day**:
 - `10:00`
 - `19:00`
 
-Those times are interpreted in `ARMM_SCHEDULER_TIMEZONE`.
+Those times are interpreted in `ARMM_SCHEDULER_TIMEZONE`. Scheduled automatic checks use Workshop scraping only and intentionally do not call the Reforger CLI metadata service.
 
 ## Discord behavior
 
 Discord update notifications are **not** sent for manual UI actions.
-They are only sent during the scheduled automatic refresh runs.
+They are only sent during the scheduled automatic refresh runs. Those scheduled runs use scraping-only metadata, so Discord update detection during the schedule does not trigger Reforger CLI probes.

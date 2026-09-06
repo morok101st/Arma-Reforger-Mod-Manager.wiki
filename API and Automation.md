@@ -159,7 +159,7 @@ This matters especially for Discord and monitoring expectations.
 - `POST /api/mods/{mod_id}/refresh`
 - `POST /api/refresh`
 
-These refresh data, but Discord update alerts are **not** emitted from manual refresh actions.
+These refresh data with the normal manual metadata path. `POST /api/mods/{mod_id}/refresh` can use the Reforger CLI metadata service for reliable latest-version correction, but Discord update alerts are **not** emitted from manual refresh actions.
 
 ### Scheduled automatic refresh
 
@@ -171,6 +171,8 @@ Current schedule:
 - `19:00`
 
 in `ARMM_SCHEDULER_TIMEZONE`
+
+Scheduled automatic refreshes use Workshop scraping only. They intentionally skip the Reforger CLI metadata service to reduce recurring load.
 
 ## Dependency-aware mod operations
 

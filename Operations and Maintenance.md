@@ -15,10 +15,11 @@ The timezone is controlled by:
 
 ### What happens during a scheduled run
 
-- Workshop data is refreshed
+- Workshop data is refreshed through Workshop scraping only
 - affected modsets are re-evaluated
 - update states are recalculated
 - Discord alerts are sent for `UPDATE_AVAILABLE`
+- the Reforger CLI metadata service is not called during scheduled runs
 
 ## Dashboard and activity
 

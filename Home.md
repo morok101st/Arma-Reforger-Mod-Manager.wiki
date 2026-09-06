@@ -50,6 +50,6 @@ ARMM:
 ## Important operating principles
 
 - modsets are user-scoped and can optionally be `shared`
-- automatic update checks run **twice per day**
+- automatic update checks run **twice per day** and use Workshop scraping only
 - Discord update notifications are only emitted from those automatic runs
 - productive `.env` and productive `docker-compose.yml` remain **local** and must not be committed

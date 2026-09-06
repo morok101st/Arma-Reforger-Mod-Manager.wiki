@@ -20,4 +20,4 @@ Automatic update checks run **twice per day**:
 
 The run times are interpreted in `ARMM_SCHEDULER_TIMEZONE`.
 
-Discord update alerts are only emitted from those scheduled automatic runs.
+Discord update alerts are only emitted from those scheduled automatic runs. Scheduled runs use Workshop scraping only and do not call the Reforger CLI metadata service.
