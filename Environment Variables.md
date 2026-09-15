@@ -87,6 +87,35 @@ A local production `.env` may contain real secrets or environment-specific overr
 - Purpose:
   - base URL used by the backend scraper for Workshop data
 
+### `WORKSHOP_METADATA_PROVIDER`
+
+- Example value: `reforger`
+- Purpose:
+  - selects the metadata provider for reliable/manual metadata refreshes
+- Supported values:
+  - `reforger`: hybrid flow using Workshop scraping plus the internal Reforger metadata service
+  - `scraper`: Workshop scraping only
+- Recommendation:
+  - keep `reforger` for standard Docker Compose deployments
+
+### `REFORGER_METADATA_URL`
+
+- Example value:
+  - `http://reforger-cli:8081`
+- Purpose:
+  - internal URL used by the backend to call the Reforger metadata service
+- Important:
+  - this is a Docker-internal URL, not a public browser URL
+  - keep this value unchanged unless the service name or port is changed in compose
+
+### `REFORGER_METADATA_TIMEOUT_SECONDS`
+
+- Example value: `180`
+- Purpose:
+  - timeout for backend calls to the internal Reforger metadata service
+- Operational note:
+  - metadata probes can take time because they start the Arma Reforger server tooling in headless mode
+
 ### `ARMM_SCHEDULER_TIMEZONE`
 
 - Example value: `Europe/Berlin`
@@ -172,6 +201,7 @@ In addition:
 
 - backend, frontend, and reforger-cli images are selected through `ARMM_IMAGE_TAG`
 - backend enforces `ARMM_SECRET_KEY` via compose substitution (`:?ARMM_SECRET_KEY must be set`)
+- backend receives `WORKSHOP_METADATA_PROVIDER`, `REFORGER_METADATA_URL`, and `REFORGER_METADATA_TIMEOUT_SECONDS`
 - OIDC settings are passed into the backend container but remain disabled unless `OIDC_ENABLED=true`
 - the `reforger-cli` service also uses fixed compose-side defaults for `REFORGER_INSTALL_DIR`, `REFORGER_METADATA_PORT`, `REFORGER_METADATA_TIMEOUT_SECONDS`, `REFORGER_METADATA_SETTLE_SECONDS`, `REFORGER_METADATA_POLL_SECONDS`, `REFORGER_UPDATE_TIMEOUT_SECONDS`, `REFORGER_UPDATE_ON_START`, `REFORGER_KEEP_WORKDIR`, and `REFORGER_WORKDIR`
 - `REFORGER_SERVER_APPID` can override the default Steam app ID `1874900` used by the `reforger-cli` service
