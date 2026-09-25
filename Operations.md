@@ -10,7 +10,8 @@ Set the timezone with:
 
 ## Modset activity and audit log
 
-- The dashboard shows **Recent modset changes** with paging.
+- The dashboard shows the active modset's collapsible export-order editor before **Recent modset changes**.
+- **Recent modset changes** uses compact responsive rows and supports paging.
 - The admin area contains the central **Audit log**, also with paging.
 
 ## Security notes

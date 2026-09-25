@@ -48,7 +48,7 @@ A modset can be exported as JSON.
 
 Only mods with a defined installed version are included in the export.
 
-The Modsets page shows an export-order preview for the currently selected modset below the modset list.
+The dashboard shows a collapsible export-order editor for the active modset. It is collapsed by default to keep the overview compact.
 
 The preview includes:
 
@@ -79,4 +79,4 @@ Example:
 
 The normal mod list sorting is for browsing. The exported JSON always uses the stored export load order.
 
-The export-order preview uses the same ordering as the generated JSON, so it can be used to check the effective server load order before exporting.
+The dashboard export-order editor uses the same ordering as the generated JSON, so it can be used to adjust and check the effective server load order before exporting.

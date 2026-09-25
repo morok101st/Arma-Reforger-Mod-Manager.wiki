@@ -32,6 +32,7 @@ The dashboard shows:
 - auto schedule
 - version health
 - needs-attention list
+- a collapsible export-order editor for the active modset, collapsed by default
 - recent modset changes
 
 ### Recent modset changes
@@ -42,7 +43,7 @@ This area shows user-driven changes within the active modset, for example:
 - installed version changed
 - mod deleted
 
-The list supports paging.
+The list uses compact responsive rows and supports paging.
 
 ## Central audit log
 
