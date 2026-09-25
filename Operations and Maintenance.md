@@ -33,9 +33,9 @@ The dashboard shows:
 - version health
 - needs-attention list
 - a collapsible export-order editor for the active modset, collapsed by default
-- recent modset changes
+- a collapsible Changelog for modset changes, collapsed by default
 
-### Recent modset changes
+### Changelog
 
 This area shows user-driven changes within the active modset, for example:
 
