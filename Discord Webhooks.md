@@ -6,7 +6,7 @@ Discord webhooks allow update notifications to be managed through the admin UI w
 
 ## Management
 
-In the admin area, webhooks can be:
+Open **Administration → Discord** on current `main`. Webhooks can be:
 
 - created
 - edited
@@ -16,7 +16,7 @@ In the admin area, webhooks can be:
 
 ## Modset scope
 
-Each webhook can be limited to selected modsets.
+Each webhook can be limited to selected modsets. An empty scope on creation defaults to all current modsets. New duplicated modsets do not inherit webhook scope membership.
 
 This matters when:
 

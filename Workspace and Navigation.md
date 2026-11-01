@@ -1,0 +1,37 @@
+# Workspace and Navigation
+
+Current `main` after 0.2.5. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/user-guide.md) and [[Screenshots]].
+
+## Daily workflow
+
+1. Open **Workspace** and choose the **Active modset**. Export JSON and Add mod are in the context toolbar.
+2. Use Overview for Version health, Needs attention, Recently checked, Export order and the modset Changelog. Select a health category to filter the browser.
+3. Search by name/Workshop ID, or use **Show filters** for Status and Sort by. Open a mod to compare installed/latest versions, copy its Workshop ID, inspect dependencies or start Check updates. **Back to overview** returns to the summary.
+4. On phones, **Open mod list** opens the drawer. Selection, Escape, close or backdrop dismisses it.
+
+| Health label | Meaning |
+| --- | --- |
+| Up to date | Installed version is equal to or newer than the known latest version. |
+| Update available | The known latest version is newer; comparison uses normalized parsed versions, with natural numeric/text fallback. |
+| No installed version | Intentionally tracked without an installed target. Neutral; excluded from export/Needs attention. |
+| No latest version | Installed version exists but no latest version is available. Included in Needs attention. |
+
+An individual manual check stays visible after reload or in another tab. Duplicate requests for the same mod/modset join its queued/running attempt. Failure/interruption allows an explicit retry; network status errors reconnect automatically. See [[Operations and Maintenance]] and [[API and Automation]].
+
+## Copyable links and history
+
+```text
+/?modset=42
+/?modset=42&mod=MOD_ID
+/?view=modsets&modset=42
+/?view=admin&section=groups&modset=42
+/?view=account&modset=42
+```
+
+Sections are `users`, `groups`, `discord`, `audit`. Reload and Back/Forward retain the view and explicit selection. Existing Discord links remain valid. URLs grant no permission and do not change the stored default modset; search/filter/sort and unsaved drafts are not encoded. The API uses `modset_id`, not browser parameter `modset`.
+
+Local login preserves the destination. With available same-tab storage, OIDC stores the local destination for up to 15 minutes and restores it once after callback. Missing/inaccessible targets show recovery rather than another mod.
+
+## Recovery and keyboard controls
+
+Loading, empty lists and failed reads are distinct. **Retry** repeats the failed read, not the last successful write. Form errors retain drafts. Tab moves between controls; selects support arrows, Home/End, typeahead, Enter, Tab and Escape. Dialogs/mobile drawer contain focus and return it when closed. Use the account menu for theme, personal settings and Sign out.

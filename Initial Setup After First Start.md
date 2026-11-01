@@ -1,47 +1,12 @@
 # Initial Setup After First Start
 
-## 1. Log in with the bootstrap admin
+Use the bootstrap admin configured by `ARMM_ADMIN_USERNAME`/`ARMM_ADMIN_PASSWORD`. Production must use real secrets. The redesigned paths below describe current `main` after 0.2.5; see [[Changes since 0.2.5]].
 
-After the first start, an initial admin account exists from `.env`.
+1. Open Workspace, create/select a modset if needed, and verify the schedule/timezone. Use the account menu to switch theme or open Account settings.
+2. Add a mod through the toolbar. Set an installed version deliberately; No installed version is valid tracking without an export entry. Inspect dependencies and a known JSON export.
+3. In Administration → Users/Groups, create accounts and membership only as needed. Modset owners/admins grant groups Read/Write from Modsets → Edit. Global Shared access is not available.
+4. If needed, configure Administration → Discord, choose scope deliberately and use the explicit Test action. It sends a test message; manual mod checks do not send update alerts.
+5. If enabling OIDC, retain a working local fallback, register the callback URI, let new users sign in, then assign roles/group grants inside ARMM. See [[OIDC Login]].
+6. Verify `/api/health`, authenticated `/api/docs`, copied mod URLs and read-only permissions. Keep a database/config backup before updates.
 
-Relevant variables:
-
-- `ARMM_ADMIN_USERNAME`
-- `ARMM_ADMIN_PASSWORD`
-
-## 2. Immediate checks
-
-After the first login, verify:
-
-- the active modset is correct
-- theme switching works
-- API documentation is reachable
-- modset creation works
-- mod tracking works
-
-## 3. Immediate security checks
-
-- confirm that no placeholder secrets are used in production
-- confirm the admin password is the intended operational password
-- create additional users only deliberately
-
-## 4. Enable Discord only if needed
-
-Discord webhooks are not configured in `.env`. They are created in the admin UI.
-
-Useful first test:
-
-- create webhook in the UI
-- send test message
-- verify modset selection
-
-## 5. Enable OIDC only if needed
-
-OIDC is optional and disabled by default.
-
-If enabled:
-
-- keep the bootstrap admin/local login available as fallback
-- register the ARMM callback URL at the provider
-- let the first OIDC users sign in
-- assign admin roles inside ARMM only after the users exist
+See [[Workspace and Navigation]], [[Modsets and Workflow]] and [[Upgrading]].

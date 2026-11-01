@@ -48,6 +48,10 @@ OIDC_USERNAME_CLAIM=preferred_username
 OIDC_EMAIL_CLAIM=email
 ```
 
+## Return to the requested page
+
+On current `main`, local login preserves the URL. Before OIDC redirect, the frontend stores the local destination in same-tab session storage for up to 15 minutes and restores it once on return when storage is available. Permissions still apply; missing targets show recovery. This does not change the provider callback URI.
+
 ## Logout behavior
 
 ARMM logout clears the local signed ARMM session cookie.

@@ -1,44 +1,21 @@
 # Backup and Recovery
 
-## What must be backed up
+Back up PostgreSQL together with the matching production `.env`, including `ARMM_SECRET_KEY`, and record the deployed image tag/build commit. Keep copies securely outside the server and verify a restore into a separate database.
 
-### 1. PostgreSQL data
+PostgreSQL contains users/session-version counters, groups/grants, modsets, installed versions/order, dependency metadata, history/audit, webhook scopes/encrypted URLs/deduplication and durable manual jobs. Signed session cookies live in clients, not a session table. The Reforger server installation has its own `reforger-server-data` volume; it does not replace the application database backup.
 
-The database contains, among other things:
+Before migration, stop the old backend and take a final backup:
 
-- users
-- sessions
-- modsets
-- tracked mods
-- audit logs
-- version history / changelog data
-- encrypted Discord webhook targets
+```bash
+docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > armm-before-upgrade.dump
+```
 
-### 2. Production `.env`
+To restore into an already prepared **empty recovery database**, while backends are stopped:
 
-This file contains the operational secrets and URLs.
+```bash
+docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --exit-on-error' < armm-before-upgrade.dump
+```
 
-Without it, a full restore is often incomplete.
+Point the recovery configuration at that database; do not overlay a backup onto a running installation or delete production volumes as an update step. Restore the matching `.env` and previous images, start services, then verify health/login/group access/export/webhook selections. Edits since backup are lost.
 
-## Minimum strategy
-
-- regular backup of the PostgreSQL volume
-- secure copy of the production `.env`
-- restore test in a separate environment
-
-## Important note about `ARMM_SECRET_KEY`
-
-If `ARMM_SECRET_KEY` changes:
-
-- existing sessions become invalid
-- encrypted Discord webhook URLs can no longer be used
-- webhook entries must be saved again
-
-## Basic recovery sequence
-
-1. restore the database
-2. restore the matching `.env`
-3. start the stack
-4. verify health
-5. verify login
-6. verify Discord webhooks and scheduler behavior
+Changing `ARMM_SECRET_KEY` invalidates sessions and makes old encrypted webhook URLs unusable; re-enter webhook targets if intentionally rotating it. An application-only downgrade against a migrated schema is not certified. See [[Upgrading]] and the [detailed recovery guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/group-sharing-upgrade.md#recovery).

@@ -1,6 +1,11 @@
 ## ARMM Wiki
 
 - [[Home]]
+- [[Changes since 0.2.5]]
+- [[Screenshots]]
+- [[Workspace and Navigation]]
+- [[Modsets and Workflow]]
+- [[Administration]]
 - [[Architecture and Components]]
 - [[Requirements]]
 - [[Environment Variables]]
@@ -8,7 +13,7 @@
 - [[Traefik and Reverse Proxy]]
 - [[Initial Setup After First Start]]
 - [[Operations and Maintenance]]
-- [[Modsets and Workflow]]
+- [[Upgrading]]
 - [[Discord Webhooks]]
 - [[OIDC Login]]
 - [[API and Automation]]

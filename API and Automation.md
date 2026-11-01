@@ -1,230 +1,47 @@
 # API and Automation
 
-This page describes how to work with the current ARMM API as implemented in the repository code.
+Current `main`; additions after 0.2.5 require a build containing them. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/api.md).
 
-## Base path
+## Cookie authentication and permissions
 
-ARMM is exposed behind the frontend proxy under:
+The frontend proxies `/api/...`; `/api` redirects to `/api/docs`. Health and login/configuration/OIDC entry/callback flows do not require an existing session. Management data requires the signed HttpOnly `armm_session` cookie, not bearer tokens. Production uses HTTPS/Secure cookies and Origin validation for unsafe methods.
 
-- `/api`
-
-Important browser paths:
-
-- `/api/health`
-- `/api/docs`
-- `/api/openapi.json`
-
-`/api` itself redirects to `/api/docs` through the frontend container.
-
-## Authentication model
-
-ARMM uses **session-cookie authentication**, not bearer tokens.
-
-### Login flow
-
-1. send `POST /api/auth/login`
-2. backend sets the signed `armm_session` cookie
-3. reuse that cookie on later requests
-
-### Important consequence for automation
-
-If you automate against the API, you usually need a client that supports cookies.
-
-Typical examples:
-
-- `curl` with `-c` / `-b`
-- browser-based scripts
-- API clients that persist cookies
-
-### Session properties
-
-- session cookie is HttpOnly
-- cookie lifetime is 7 days
-- password changes, password resets, and role changes invalidate old sessions immediately
-
-## Public vs protected routes
-
-### Public
-
-- `GET /api/health`
-
-### Authenticated
-
-Most application routes require a valid session.
-
-### Admin-only
-
-User management, Discord webhook management, and the central audit log require an admin account.
-
-## Common API groups
-
-## Auth
-
-- `POST /api/auth/login`
-- `POST /api/auth/logout`
-- `GET /api/auth/me`
-- `PATCH /api/auth/password`
-- `PATCH /api/auth/theme`
-
-## Mods
-
-- `GET /api/mods`
-- `POST /api/mods`
-- `GET /api/mods/{mod_id}`
-- `PATCH /api/mods/{mod_id}`
-- `DELETE /api/mods/{mod_id}`
-- `POST /api/mods/{mod_id}/refresh`
-- `POST /api/refresh`
-
-`PATCH /api/mods/{mod_id}` accepts `load_order` to control export order for the selected modset. The default value is `500`; lower values load earlier and higher values load later.
-
-## Modsets
-
-- `GET /api/modsets`
-- `POST /api/modsets`
-- `PATCH /api/modsets/{modset_id}`
-- `DELETE /api/modsets/{modset_id}`
-- `POST /api/modsets/{modset_id}/activate`
-- `POST /api/modsets/{modset_id}/duplicate`
-- `GET /api/modsets/{modset_id}/export`
-- `GET /api/modsets/{modset_id}/activity`
-
-`GET /api/modsets/{modset_id}/export` keeps the existing JSON entry shape but orders the array by each tracked mod's `load_order`, then by mod name and mod ID.
-
-## Admin
-
-- `GET /api/users`
-- `POST /api/users`
-- `PATCH /api/users/{user_id}`
-- `DELETE /api/users/{user_id}`
-- `PATCH /api/users/{user_id}/password`
-- `GET /api/discord-webhooks`
-- `POST /api/discord-webhooks`
-- `PATCH /api/discord-webhooks/{webhook_id}`
-- `DELETE /api/discord-webhooks/{webhook_id}`
-- `POST /api/discord-webhooks/{webhook_id}/test`
-- `GET /api/admin/modsets`
-- `GET /api/audit`
-
-## Scheduler
-
-- `GET /api/scheduler/status`
-
-## Working with the active modset
-
-A lot of ARMM behavior depends on the current modset context.
-
-### Default behavior
-
-If a route supports modset context and no explicit `modset_id` is supplied, the backend resolves the request against the user’s active modset.
-
-### Explicit modset selection
-
-Many mod routes support:
-
-- `?modset_id=<id>`
-
-That is useful for automation when you do not want to rely on the user’s currently active modset.
-
-## Pagination and filtering
-
-### Modset activity
-
-`GET /api/modsets/{modset_id}/activity`
-
-Supports:
-
-- `limit`
-- `offset`
-
-### Audit log
-
-`GET /api/audit`
-
-Supports:
-
-- `limit`
-- `offset`
-
-Filtering of audit categories in the UI is currently client-side, but the backend route supports paging.
-
-## Behavior relevant for automation
-
-## Manual refresh vs scheduled refresh
-
-This matters especially for Discord and monitoring expectations.
-
-### Manual API/UI refresh
-
-- `POST /api/mods/{mod_id}/refresh`
-- `POST /api/refresh`
-
-These refresh data with the normal manual metadata path. `POST /api/mods/{mod_id}/refresh` can use the Reforger CLI metadata service for reliable latest-version correction, but Discord update alerts are **not** emitted from manual refresh actions.
-
-### Scheduled automatic refresh
-
-Only the backend scheduler emits Discord update notifications.
-
-Current schedule:
-
-- `10:00`
-- `19:00`
-
-in `ARMM_SCHEDULER_TIMEZONE`
-
-Scheduled automatic refreshes use Workshop scraping only. They intentionally skip the Reforger CLI metadata service to reduce recurring load.
-
-## Dependency-aware mod operations
-
-Some mod update and delete flows interact with dependency-origin tracking.
-
-Relevant query options:
-
-- `PATCH /api/mods/{mod_id}?deactivate_orphan_dependencies=true`
-- `DELETE /api/mods/{mod_id}?deactivate_orphan_dependencies=true`
-
-This allows automation to explicitly choose whether orphaned dependency-origin mods should also be deactivated.
-
-## Suggested curl pattern
-
-Example login flow with cookie persistence:
+Illustrative credentials only; replace them and protect the cookie jar:
 
 ```bash
-curl -c cookies.txt -X POST https://armm.example.com/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d username:admin
+curl --fail-with-body --cookie-jar cookies.txt \
+  --header 'Content-Type: application/json' \
+  --data '{"username":"service-account","password":"replace-with-real-password"}' \
+  https://armm.example.com/api/auth/login
+
+curl --fail-with-body --cookie cookies.txt \
+  'https://armm.example.com/api/mods?modset_id=42'
 ```
 
-Then reuse the session:
+Use explicit API `modset_id` rather than relying on an account's active modset. Browser URLs use `modset` instead. Readers can view/export/duplicate/read job status; writers can edit/start checks; owners/admins manage grants/delete source modsets. Inaccessible modsets return 404, read-only writes 403 and invalid/disabled sessions 401. Service accounts are ordinary accounts with group grants.
 
-```bash
-curl -b cookies.txt https://armm.example.com/api/auth/me
-```
+## Main endpoint groups
 
-Example mod list for a specific modset:
+| Area | Routes |
+| --- | --- |
+| Auth | `/api/auth/login`, `/logout`, `/me`, `/config`, `/password`, `/theme`, `/oidc/login`, `/oidc/callback` under auth prefix |
+| Mods | `/api/mods`, `/api/mods/{mod_id}`; PATCH/DELETE accept `deactivate_orphan_dependencies=true` |
+| Manual checks | POST `/api/mods/{mod_id}/refresh`, POST `/api/mods/{mod_id}/refresh-job`, GET `/api/refresh-jobs`, POST `/api/refresh` |
+| Modsets | `/api/modsets`, `/api/modsets/{id}`, POST `activate`/`duplicate`, GET `export`/`activity`, PATCH `load-order` below a modset |
+| Groups | GET `/api/groups`; admin `/api/admin/groups`; PUT `/api/admin/users/{id}/groups`; GET/PUT `/api/modsets/{id}/group-permissions` |
+| Admin | `/api/users`, `/api/users/{id}`, `/api/users/{id}/password`, `/api/discord-webhooks`, webhook `test`, `/api/admin/modsets`, `/api/audit` |
+| Scheduler | GET `/api/scheduler/status` |
 
-```bash
-curl -b cookies.txt "https://armm.example.com/api/mods?modset_id=12"
-```
+Methods/payloads beyond these summaries are in OpenAPI. Group grants and historical Shared behavior are described in [[Modsets and Workflow]].
 
-## Swagger / OpenAPI
+## Asynchronous individual checks
 
-Swagger is available at:
+POST `refresh-job` returns 202 with the new or active mod/modset attempt. Poll GET `refresh-jobs` until `succeeded` or `failed`; reread the mod after success. Do not poll with POST: after a terminal state it starts a new attempt. Status fields include attempt/state/timestamps/error; raw provider errors remain server-side.
 
-- `/api/docs`
+The legacy synchronous `refresh` route waits for the same durable job and returns `ModRead`; HTTP/proxy timeouts can still affect it. Disconnecting does not cancel accepted work. POST `/api/refresh` is a separate synchronous selected-modset bulk check. Only individual manual checks use the new deduplication path. Manual refreshes do not send Discord update alerts; scheduled runs at 10:00/19:00 use scraping only and send scoped/deduplicated alerts.
 
-Important:
+## Atomic user updates
 
-- docs are authenticated
-- Swagger uses the correct `/api` server base path
-- in a healthy deployment, `Try it out` should call `/api/...`, not `/...`
+Administrator PATCH `/api/users/{id}` can combine changed `role`, `is_active`, `password` and `group_ids`. Account changes, memberships and success audit commit together or roll back together. Omitted fields stay unchanged; `group_ids: []` removes memberships, while null/duplicate/unknown group IDs are rejected. Passwords require 12–256 characters. Existing separate password and membership endpoints remain supported.
 
-## Practical limits
-
-ARMM has an API, but its primary auth model is still browser-style session handling.
-
-That means:
-
-- API automation is possible
-- but it is not shaped like a stateless token API
-- cookie/session handling is the key requirement
+Export includes installed versions only and orders by `load_order`, name, then ID. Modset activity and audit support `limit`/`offset`; UI audit-category filtering is client-side.

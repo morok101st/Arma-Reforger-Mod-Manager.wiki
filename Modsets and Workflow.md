@@ -1,82 +1,28 @@
 # Modsets and Workflow
 
-## Basic principle
+Modsets are user-owned and private by default. Workshop metadata can be shared internally, but installed versions, dependency tracking and export order belong to each modset.
 
-ARMM does not manage mods globally. It manages them per modset.
+## Ownership and group grants
 
-A modset can be:
+Administrators manage groups/memberships in **Administration → Groups** or the user editor. Owners/admins use **Modsets → Edit → Group access** to grant Read or Write. Strongest access wins. Global `shared` access was removed in 0.2.5; it never grants access now.
 
-- private
-- `shared`
+| Operation | Read | Write | Owner / admin |
+| --- | --- | --- | --- |
+| View/export/copy JSON/read job status | Yes | Yes | Yes |
+| Duplicate into own private copy | Yes | Yes | Yes |
+| Edit name/mods/installed versions/order/start checks | No | Yes | Yes |
+| Delete source or manage group grants | No | No | Yes |
 
-## Ownership and sharing
+Administrators have emergency access without changing ownership. See the [group migration and integration guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/group-sharing-upgrade.md) for pre-0.2.5 upgrades.
 
-- a private modset is visible and editable only to its owner
-- a `shared` modset can also be seen and edited by other users
+## Management and duplication
 
-## Typical workflow
+The Modsets page supports name/owner search and All/Owned by me/With group access filters. A name opens the workspace. Edit combines name and group permissions; Export is visible. More actions contains Duplicate/Delete. Copies receive ` (copy)` and start without group grants or inherited webhook scope membership. Non-empty modsets can be deleted after confirmation; the last remaining modset is protected.
 
-### Production modset
+## Installed versions, dependencies and export
 
-- stable modset
-- conservative version handling
-- usually the main target for Discord alerts
+No installed version is intentional and excluded from exports. Setting an installed version can automatically track dependencies; required active dependencies cannot be removed without handling their dependents. Removing/deactivating a parent can offer to deactivate orphaned dependency-origin mods.
 
-### Test or working modset
+Use **Overview → Export order** for numeric edit, top/up/down/bottom movements and Reset order. Default is `500`; lower values export earlier, equal values stabilize by name then mod ID. Browser sorting never changes export order. The export includes only installed versions as `modId`, `name`, `version`; mod details can copy one such entry.
 
-- used to try newer versions
-- allows changes without affecting the production modset
-
-## Duplication
-
-Modsets can be duplicated.
-
-Rules:
-
-- name receives suffix ` (copy)`
-- copy is created as **not shared**
-- existing Discord webhooks do **not** automatically include the new copy in their modset selection
-
-## Deletion
-
-- non-empty modsets may be deleted
-- the last remaining modset is protected
-
-## Export
-
-A modset can be exported as JSON.
-
-Only mods with a defined installed version are included in the export.
-
-The dashboard shows a collapsible export-order editor for the active modset. It is collapsed by default to keep the overview compact.
-
-The preview includes:
-
-- order value
-- mod name
-- mod ID
-- installed version
-
-## Export load order
-
-Arma Reforger uses the order of entries in the exported `mods` array as the server load order.
-
-ARMM stores a numeric export load order per tracked mod in each modset:
-
-- default value is `500`
-- lower values load earlier
-- higher values load later
-- duplicate values are allowed
-- duplicate values fall back to mod name and mod ID for stable ordering
-
-Example:
-
-```text
-100  Framework
-500  Regular content mod
-510  Override or "load last" mod
-```
-
-The normal mod list sorting is for browsing. The exported JSON always uses the stored export load order.
-
-The dashboard export-order editor uses the same ordering as the generated JSON, so it can be used to adjust and check the effective server load order before exporting.
+A production modset and a separate testing copy allow changes without altering the production installed-version/order choices. Configure Discord scopes explicitly for new copies. See the [full user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/user-guide.md).

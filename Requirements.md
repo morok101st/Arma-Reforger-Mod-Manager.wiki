@@ -21,6 +21,7 @@
 
 - `ghcr.io/morok101st/armm-backend:<tag>`
 - `ghcr.io/morok101st/armm-frontend:<tag>`
+- `ghcr.io/morok101st/armm-reforger-cli:<tag>`
 
 The target server must be able to reach GHCR.
 
@@ -31,6 +32,10 @@ The backend requests Workshop data through `WORKSHOP_BASE_URL`.
 Default:
 
 - `https://reforger.armaplatform.com/workshop`
+
+### Reforger tooling
+
+The internal CLI container installs/updates the dedicated server through SteamCMD; allow its required outbound Steam/Workshop access and retain `reforger-server-data`. No extra Redis/queue container is required for post-0.2.5 persistent jobs.
 
 ### Discord
 

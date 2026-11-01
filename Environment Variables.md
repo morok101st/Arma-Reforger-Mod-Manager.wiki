@@ -44,6 +44,8 @@ A local production `.env` may contain real secrets or environment-specific overr
 - Production note:
   - must be replaced before real use
 
+Once any administrator exists, the bootstrap variables do not overwrite that account or reset its password. Use Account settings or Administration → Users for subsequent changes.
+
 ### `ARMM_PUBLIC_URL`
 
 - Example value: `https://armm.example.com`
@@ -126,9 +128,9 @@ A local production `.env` may contain real secrets or environment-specific overr
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `0.2.3`
+- Current example value: `0.2.5`
 - Purpose:
-  - selects the backend and frontend GHCR image tag in `docker-compose.example.yml`
+  - selects the backend, frontend and Reforger CLI GHCR image tag in `docker-compose.example.yml`
 - Note:
   - this value can change with future releases
 
@@ -173,7 +175,7 @@ A local production `.env` may contain real secrets or environment-specific overr
 - Purpose:
   - optional explicit callback URL
 - Default behavior:
-  - if empty, ARMM derives `https://<ARMM_PUBLIC_URL>/api/auth/oidc/callback`
+  - if empty, ARMM appends `/api/auth/oidc/callback` to `ARMM_PUBLIC_URL`
 
 ### `OIDC_SCOPES`
 
@@ -206,12 +208,6 @@ In addition:
 - the `reforger-cli` service also uses fixed compose-side defaults for `REFORGER_INSTALL_DIR`, `REFORGER_METADATA_PORT`, `REFORGER_METADATA_TIMEOUT_SECONDS`, `REFORGER_METADATA_SETTLE_SECONDS`, `REFORGER_METADATA_POLL_SECONDS`, `REFORGER_UPDATE_TIMEOUT_SECONDS`, `REFORGER_UPDATE_ON_START`, `REFORGER_KEEP_WORKDIR`, and `REFORGER_WORKDIR`
 - `REFORGER_SERVER_APPID` can override the default Steam app ID `1874900` used by the `reforger-cli` service
 
-## Recommendation
+## Configuration reference
 
-When documenting or reviewing deployments, always compare:
-
-1. `.env.example`
-2. `docker-compose.example.yml`
-3. the actual productive `.env`
-
-in that order.
+Check supported settings in `backend/app/config.py` against `.env.example` and `docker-compose.example.yml`. Production overrides matter for diagnosis but must never be copied into public documentation. The current example tag 0.2.5 does not contain later `main` UI/job changes. Persistent manual jobs add no new required variable; see [[Upgrading]].

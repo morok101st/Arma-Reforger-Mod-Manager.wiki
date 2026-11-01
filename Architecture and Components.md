@@ -1,81 +1,19 @@
 # Architecture and Components
 
-In the standard deployment, ARMM consists of four application components plus a reverse proxy in front of them.
+![Service boundaries and update paths](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/architecture.svg)
 
-## Components
+| Component | Role |
+| --- | --- |
+| Traefik | HTTPS entry, routes to frontend port 8080. |
+| Nginx/React frontend | Serves SPA, redirects `/api` to `/api/docs`, proxies `/api/...` to backend port 8000. |
+| FastAPI backend | Auth, permissions, mods/modsets, user administration, jobs, scheduler, Discord and protected OpenAPI. |
+| PostgreSQL 16 | Users/session-version counters, groups/grants, mods/modsets/order, history, audit, encrypted webhook targets/deduplication and durable manual jobs. |
+| Internal Reforger CLI | Port 8081; SteamCMD/server installation in `reforger-server-data`, temporary headless probes and latest-version extraction. |
 
-### 1. Frontend
+Session cookies live in clients; there is no database session table. The CLI is internal-only and must not be published through Traefik. PostgreSQL data lives in `armm-db-data`.
 
-- Container: `armm-frontend`
-- Base: built frontend assets served by Nginx
-- Responsibilities:
-  - serve the UI
-  - proxy `/api` to the backend
-  - redirect `/api` to `/api/docs`
+Individual manual checks use durable per-mod/modset jobs and session advisory locks, with two workers per backend process. Reloads query status rather than repeating work. Add/edit metadata work retains its existing process-local queue; manual bulk checks retain their separate execution path.
 
-### 2. Backend
+Scheduled checks at 10:00/19:00 in `ARMM_SCHEDULER_TIMEZONE` scrape Workshop pages without CLI probes and can send scoped Discord update alerts. Manual actions never emit those alerts. Durable jobs require direct PostgreSQL connections or session pooling; transaction-pooling proxies are unsupported.
 
-- Container: `armm-backend`
-- Base: FastAPI
-- Responsibilities:
-  - authentication and session handling
-  - mod, modset, and user logic
-  - Discord webhook management
-  - scheduler for automatic Workshop refreshes
-  - API and Swagger documentation
-
-### 3. Database
-
-- Container: `armm-db`
-- Base: PostgreSQL 16
-- Responsibilities:
-  - users
-  - sessions
-  - modsets
-  - tracked mods
-  - audit logs
-  - changelog/version history
-  - encrypted Discord webhook targets
-
-### 4. Reforger metadata service
-
-- Container: `armm-reforger-cli`
-- Base: Debian with SteamCMD and the Arma Reforger Dedicated Server tooling
-- Responsibilities:
-  - install or update the Arma Reforger Dedicated Server into the `reforger-server-data` Docker volume
-  - expose an internal metadata API on `http://reforger-cli:8081`
-  - run short headless metadata probes and read generated `ServerData.json` files
-  - return reliable latest-version data for manual refresh flows
-
-The service is internal-only. It is not published through Traefik and should not be exposed to the internet.
-
-### 5. Reverse proxy
-
-- Example setup: Traefik
-- Responsibilities:
-  - TLS/HTTPS
-  - domain routing
-  - public entry point to the frontend
-
-## Request flow
-
-1. Browser talks to the reverse proxy
-2. Reverse proxy routes traffic to the `frontend` container
-3. Frontend serves the application shell
-4. Requests to `/api/...` are proxied internally from frontend to backend
-5. Backend persists state in PostgreSQL
-6. For manual reliable mod refreshes, the backend can call `reforger-cli` internally
-
-## Scheduler
-
-The backend scheduler performs automatic Workshop checks **twice per day**:
-
-- `10:00`
-- `19:00`
-
-Those times are interpreted in `ARMM_SCHEDULER_TIMEZONE`. Scheduled automatic checks use Workshop scraping only and intentionally do not call the Reforger CLI metadata service.
-
-## Discord behavior
-
-Discord update notifications are **not** sent for manual UI actions.
-They are only sent during the scheduled automatic refresh runs. Those scheduled runs use scraping-only metadata, so Discord update detection during the schedule does not trigger Reforger CLI probes.
+See the [detailed architecture and lifecycle](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/architecture.md), [[Traefik and Reverse Proxy]], and [[Upgrading]].

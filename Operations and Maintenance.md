@@ -1,88 +1,29 @@
 # Operations and Maintenance
 
-## Daily operation
+## Refresh paths
 
-### Scheduler
+| Path | Behavior | Discord update alerts |
+| --- | --- | --- |
+| Individual Check updates | Configured provider; durable mod/modset job, status polling, duplicate POST joins active attempt | No |
+| Add mod / installed-version edit | Initial add scrape, then existing background metadata/dependency queue | No |
+| Manual bulk API `/api/refresh` | Existing synchronous selected-modset check | No |
+| Scheduler | 10:00 and 19:00 in `ARMM_SCHEDULER_TIMEZONE`; scraping only, no CLI | Yes, scoped/deduplicated |
 
-Automatic Workshop refresh runs occur twice per day:
+![Individual manual refresh lifecycle](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/manual-refresh.svg)
 
-- `10:00`
-- `19:00`
+Individual manual checks survive browser reload/reconnect. Queued jobs survive backend restart. A worker marks an interrupted running job failed after its owner loses the execution lock; it does not replay it automatically. Explicit retry creates a new attempt. Status failures reconnect automatically. A slow active worker remains protected by its lock; do not clear jobs/locks manually to bypass it.
 
-The timezone is controlled by:
+## Overview and audit
 
-- `ARMM_SCHEDULER_TIMEZONE`
+Version health distinguishes Up to date, Update available, No installed version and No latest version. Needs attention includes available updates and missing latest versions, not intentionally uninstalled mods. Export order and the paged modset Changelog are collapsed by default. **Administration → Audit log** provides central events and paging; it is not the same Changelog.
 
-### What happens during a scheduled run
+## Update safely
 
-- Workshop data is refreshed through Workshop scraping only
-- affected modsets are re-evaluated
-- update states are recalculated
-- Discord alerts are sent for `UPDATE_AVAILABLE`
-- the Reforger CLI metadata service is not called during scheduled runs
-
-## Dashboard and activity
-
-### Dashboard
-
-The dashboard shows:
-
-- tracked mod count
-- dependency links
-- auto schedule
-- version health
-- needs-attention list
-- a collapsible export-order editor for the active modset, collapsed by default
-- a collapsible Changelog for modset changes, collapsed by default
-
-### Changelog
-
-This area shows user-driven changes within the active modset, for example:
-
-- mod added
-- installed version changed
-- mod deleted
-
-The list uses compact responsive rows and supports paging.
-
-## Central audit log
-
-The Security/Admin area contains the central audit log.
-
-It includes events such as:
-
-- login / logout
-- password actions
-- user changes
-- mod changes
-- modset changes
-- Discord webhook changes
-
-The audit log also supports paging.
-
-## Updating the application
-
-For GHCR-based usage:
-
-1. set `ARMM_IMAGE_TAG` to the desired release tag
-2. restart the stack
-
-```bash
-docker compose pull
-docker compose up -d
-```
-
-If your compose setup already pulls the new tag without an explicit `pull`, this may also be enough:
-
-```bash
-docker compose up -d
-```
-
-## Useful operational commands
+See [[Upgrading]] before changing `ARMM_IMAGE_TAG`. Back up PostgreSQL and the matching `.env`, verify restoration, stop old backends and keep data volumes. Use an actual published release tag; examples still select 0.2.5 and do not contain unreleased `main` behavior. Reload browser tabs after updating. See [job compatibility/recovery](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/manual-refresh-upgrade.md).
 
 ```bash
 docker compose ps
-docker compose logs backend --tail=200
-docker compose logs frontend --tail=200
-docker compose logs db --tail=200
+docker compose logs --tail=200 backend
+docker compose logs --tail=200 frontend
+docker compose logs --tail=200 db
 ```

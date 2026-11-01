@@ -48,7 +48,7 @@ The frontend service currently includes these labels:
 - `traefik.enable=true`
 - `traefik.docker.network=traefik_default`
 - `traefik.http.routers.armm.entrypoints=websecure`
-- `traefik.http.routers.armm.rule=Host(`armm.example.com`)`
+- ``traefik.http.routers.armm.rule=Host(`armm.example.com`)``
 - `traefik.http.services.armm.loadbalancer.server.port=8080`
 - `traefik.http.routers.armm.tls=true`
 - `traefik.http.routers.armm.tls.certresolver=production`
@@ -105,3 +105,7 @@ Typical reason:
 - frontend cannot connect to the backend upstream
 
 In that case, inspect backend container logs first.
+
+## Browser navigation and manual jobs
+
+Current `main` uses query-based UI links such as `/?modset=42&mod=MOD_ID`; no new public route or port is required. Keep `/api/...` going to the backend. New async manual checks return quickly and poll `/api/refresh-jobs`; the legacy synchronous endpoint remains subject to your proxy timeout. See [[API and Automation]].
