@@ -2,7 +2,7 @@
 
 Practical operation of Arma Reforger Mod Manager: deployment, private modsets with group grants, version checks, export and administration.
 
-**Version scope:** these pages describe current `main`. The redesigned UI, URL navigation, resource recovery, atomic user editor and persistent individual manual checks were added **after 0.2.5**. Tracked GHCR examples still select `0.2.5`; do not expect those new features from that image tag. See [[Changes since 0.2.5]] and [[Upgrading]].
+**Version scope:** these pages describe **0.2.6**. The redesigned UI, URL navigation, resource recovery, atomic user editor and persistent individual manual checks are included in this release. Tracked GHCR examples select `0.2.6`. See [[Changes since 0.2.5]] and [[Upgrading]].
 
 ![Current ARMM workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
 
@@ -18,7 +18,7 @@ Practical operation of Arma Reforger Mod Manager: deployment, private modsets wi
 
 ## Source of truth
 
-Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
+Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
 
 ## Operating principles
 

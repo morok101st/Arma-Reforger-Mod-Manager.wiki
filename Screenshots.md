@@ -1,6 +1,6 @@
 # Interface gallery
 
-These captures show the real current frontend with **fictional demonstration data**, not live accounts, Workshop metadata or production secrets. They describe `main` after 0.2.5 and must not be presented as screenshots of release 0.2.5. The ARMM logo is the existing application asset; no branding replacement was made.
+These captures show the real current frontend with **fictional demonstration data**, not live accounts, Workshop metadata or production secrets. They describe **0.2.6** and must not be presented as screenshots of release 0.2.5. The ARMM logo is the existing application asset; no branding replacement was made.
 
 ## Workspace
 
@@ -36,4 +36,4 @@ The mobile browser opens as a drawer. These viewport captures demonstrate layout
 
 ## Reproduce the captures
 
-The [repository capture guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/screenshots.md#reproduce-the-captures) documents the Playwright tool, deterministic fixtures, viewport sizes and safeguards. The vector diagrams and all screenshot copies are synchronized with repository `docs/images`.
+The [repository capture guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/screenshots.md#reproduce-the-captures) documents the Playwright tool, deterministic fixtures, viewport sizes and safeguards. The vector diagrams and all screenshot copies are synchronized with repository `docs/images`.

@@ -57,7 +57,7 @@ docker compose logs db --tail=200
 
 ## Screenshots do not match installed 0.2.5
 
-The wiki and repository describe current main. The redesigned navigation and persistent individual checks were added after 0.2.5. Current example image tags intentionally remain 0.2.5 until another release is published. See [[Changes since 0.2.5]] and [[Upgrading]].
+The wiki and repository describe release 0.2.6. The redesigned navigation and persistent individual checks are included in 0.2.6, not in 0.2.5. Update matching images to 0.2.6 to use them. See [[Changes since 0.2.5]] and [[Upgrading]].
 
 ## A list failed or appears stale
 

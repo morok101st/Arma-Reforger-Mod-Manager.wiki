@@ -1,6 +1,6 @@
 # Changes since 0.2.5
 
-These changes are on `main` after release **0.2.5**. This page is not a release announcement. Tracked deployment examples still pin 0.2.5; a source build or a later published release is required for these changes.
+These changes are included in release **0.2.6**, compared with **0.2.5**. Tracked deployment examples select 0.2.6. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v0.2.6).
 
 - Redesigned Workspace, mod details, full-width Modsets and focused Administration; neutral dark/gold styling, preserved light mode and mobile drawer.
 - Shared selection/dropdown behavior, modal focus containment, Escape/focus return, keyboard controls and retained error drafts.
@@ -12,4 +12,4 @@ These changes are on `main` after release **0.2.5**. This page is not a release 
 
 Group sharing already shipped in 0.2.5. Global Shared removal belongs to the earlier 0.2.4 → 0.2.5 migration. Of the later changes above, only persistent manual jobs add a schema migration (`002_mod_refresh_jobs`); no new required environment variable or service is introduced.
 
-See [complete comparison](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/changes-since-0.2.5.md), [[Screenshots]], [[Workspace and Navigation]] and [[Upgrading]].
+See [complete comparison](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/changes-since-0.2.5.md), [[Screenshots]], [[Workspace and Navigation]] and [[Upgrading]].

@@ -11,7 +11,7 @@ The deployment baseline in Git is:
 
 This wiki intentionally follows those files.
 
-**Version scope:** these tracked examples install release 0.2.5. Later redesign and persistent-job features documented on `main` require a source build or a later published release. See [[Changes since 0.2.5]] and [[Upgrading]].
+**Version scope:** these tracked examples install release **0.2.6**, including the redesign and persistent individual manual checks. See [[Changes since 0.2.5]] and [[Upgrading]].
 
 ## 1. Prepare files
 
@@ -55,7 +55,7 @@ WORKSHOP_METADATA_PROVIDER=reforger
 REFORGER_METADATA_URL=http://reforger-cli:8081
 REFORGER_METADATA_TIMEOUT_SECONDS=180
 ARMM_SCHEDULER_TIMEZONE=Europe/Berlin
-ARMM_IMAGE_TAG=0.2.5
+ARMM_IMAGE_TAG=0.2.6
 CORS_ORIGINS=https://armm.example.com,http://localhost:5173,http://127.0.0.1:5173
 OIDC_ENABLED=false
 OIDC_ISSUER_URL=
@@ -76,13 +76,13 @@ The tracked `docker-compose.example.yml` currently defines:
 - `db`
   - `postgres:16-alpine`
 - `backend`
-  - `ghcr.io/morok101st/armm-backend:${ARMM_IMAGE_TAG:-0.2.5}`
+  - `ghcr.io/morok101st/armm-backend:${ARMM_IMAGE_TAG:-0.2.6}`
 - `reforger-cli`
-  - `ghcr.io/morok101st/armm-reforger-cli:${ARMM_IMAGE_TAG:-0.2.5}`
+  - `ghcr.io/morok101st/armm-reforger-cli:${ARMM_IMAGE_TAG:-0.2.6}`
   - internal-only metadata service on port `8081`
   - stores the Arma Reforger Dedicated Server installation in the `reforger-server-data` volume
 - `frontend`
-  - `ghcr.io/morok101st/armm-frontend:${ARMM_IMAGE_TAG:-0.2.5}`
+  - `ghcr.io/morok101st/armm-frontend:${ARMM_IMAGE_TAG:-0.2.6}`
 
 That means the example deployment is GHCR-based and does not build locally.
 

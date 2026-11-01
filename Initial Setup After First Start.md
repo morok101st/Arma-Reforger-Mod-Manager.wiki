@@ -1,6 +1,6 @@
 # Initial Setup After First Start
 
-Use the bootstrap admin configured by `ARMM_ADMIN_USERNAME`/`ARMM_ADMIN_PASSWORD`. Production must use real secrets. The redesigned paths below describe current `main` after 0.2.5; see [[Changes since 0.2.5]].
+Use the bootstrap admin configured by `ARMM_ADMIN_USERNAME`/`ARMM_ADMIN_PASSWORD`. Production must use real secrets. The redesigned paths below describe **0.2.6**; see [[Changes since 0.2.5]].
 
 1. Open Workspace, create/select a modset if needed, and verify the schedule/timezone. Use the account menu to switch theme or open Account settings.
 2. Add a mod through the toolbar. Set an installed version deliberately; No installed version is valid tracking without an export entry. Inspect dependencies and a known JSON export.

@@ -16,4 +16,4 @@ Individual manual checks use durable per-mod/modset jobs and session advisory lo
 
 Scheduled checks at 10:00/19:00 in `ARMM_SCHEDULER_TIMEZONE` scrape Workshop pages without CLI probes and can send scoped Discord update alerts. Manual actions never emit those alerts. Durable jobs require direct PostgreSQL connections or session pooling; transaction-pooling proxies are unsupported.
 
-See the [detailed architecture and lifecycle](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/architecture.md), [[Traefik and Reverse Proxy]], and [[Upgrading]].
+See the [detailed architecture and lifecycle](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/architecture.md), [[Traefik and Reverse Proxy]], and [[Upgrading]].

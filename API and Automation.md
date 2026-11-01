@@ -1,6 +1,6 @@
 # API and Automation
 
-Current `main`; additions after 0.2.5 require a build containing them. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/api.md).
+Release **0.2.6**, including additions made after 0.2.5. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/api.md).
 
 ## Cookie authentication and permissions
 

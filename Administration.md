@@ -1,6 +1,6 @@
 # Administration
 
-Current `main` replaces the old Security feed with separate **Users**, **Groups**, **Discord** and **Audit log** sections. Regular users see Settings and personal account controls, not administrator data.
+Release **0.2.6** replaces the old Security feed with separate **Users**, **Groups**, **Discord** and **Audit log** sections. Regular users see Settings and personal account controls, not administrator data.
 
 ![Users section with fictional demo accounts](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/administration-dark.png)
 
@@ -11,4 +11,4 @@ Current `main` replaces the old Security feed with separate **Users**, **Groups*
 
 The account menu independently offers Account settings, theme switching and Sign out. Local password changes require the current password; OIDC-only users do not have a local-password action until one is configured. Password/role/status changes invalidate sessions as applicable. Membership changes affect subsequent permission checks.
 
-See [user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/user-guide.md#administration-and-account-settings) and [[API and Automation]].
+See [user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/user-guide.md#administration-and-account-settings) and [[API and Automation]].

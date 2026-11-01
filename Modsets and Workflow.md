@@ -13,7 +13,7 @@ Administrators manage groups/memberships in **Administration → Groups** or the
 | Edit name/mods/installed versions/order/start checks | No | Yes | Yes |
 | Delete source or manage group grants | No | No | Yes |
 
-Administrators have emergency access without changing ownership. See the [group migration and integration guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/group-sharing-upgrade.md) for pre-0.2.5 upgrades.
+Administrators have emergency access without changing ownership. See the [group migration and integration guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/group-sharing-upgrade.md) for pre-0.2.5 upgrades.
 
 ## Management and duplication
 
@@ -25,4 +25,4 @@ No installed version is intentional and excluded from exports. Setting an instal
 
 Use **Overview → Export order** for numeric edit, top/up/down/bottom movements and Reset order. Default is `500`; lower values export earlier, equal values stabilize by name then mod ID. Browser sorting never changes export order. The export includes only installed versions as `modId`, `name`, `version`; mod details can copy one such entry.
 
-A production modset and a separate testing copy allow changes without altering the production installed-version/order choices. Configure Discord scopes explicitly for new copies. See the [full user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/19416640a4b8bba5d2deb7a57fe861b4841a530c/docs/user-guide.md).
+A production modset and a separate testing copy allow changes without altering the production installed-version/order choices. Configure Discord scopes explicitly for new copies. See the [full user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/user-guide.md).
