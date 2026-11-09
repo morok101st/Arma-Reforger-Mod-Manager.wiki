@@ -11,7 +11,7 @@ The deployment baseline in Git is:
 
 This wiki intentionally follows those files.
 
-**Version scope:** these tracked examples install release **0.2.6**, including the redesign and persistent individual manual checks. See [[Changes since 0.2.5]] and [[Upgrading]].
+**Version scope:** these tracked examples install release **0.2.7**, including the redesign and persistent individual manual checks. See [[Changes since 0.2.5]] and [[Upgrading]].
 
 ## 1. Prepare files
 
@@ -55,7 +55,7 @@ WORKSHOP_METADATA_PROVIDER=reforger
 REFORGER_METADATA_URL=http://reforger-cli:8081
 REFORGER_METADATA_TIMEOUT_SECONDS=180
 ARMM_SCHEDULER_TIMEZONE=Europe/Berlin
-ARMM_IMAGE_TAG=0.2.6
+ARMM_IMAGE_TAG=0.2.7
 CORS_ORIGINS=https://armm.example.com,http://localhost:5173,http://127.0.0.1:5173
 OIDC_ENABLED=false
 OIDC_ISSUER_URL=

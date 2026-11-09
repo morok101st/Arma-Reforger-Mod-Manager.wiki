@@ -1,6 +1,6 @@
 # Workspace and Navigation
 
-Release **0.2.6**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/user-guide.md) and [[Screenshots]].
+Release **0.2.6**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/user-guide.md) and [[Screenshots]].
 
 ## Daily workflow
 

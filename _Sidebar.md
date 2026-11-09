@@ -5,6 +5,7 @@
 - [[Screenshots]]
 - [[Workspace and Navigation]]
 - [[Modsets and Workflow]]
+- [[Parent and Child Modsets]]
 - [[Administration]]
 - [[Architecture and Components]]
 - [[Requirements]]

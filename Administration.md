@@ -11,4 +11,4 @@ Release **0.2.6** replaces the old Security feed with separate **Users**, **Grou
 
 The account menu independently offers Account settings, theme switching and Sign out. Local password changes require the current password; OIDC-only users do not have a local-password action until one is configured. Password/role/status changes invalidate sessions as applicable. Membership changes affect subsequent permission checks.
 
-See [user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/user-guide.md#administration-and-account-settings) and [[API and Automation]].
+See [user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/user-guide.md#administration-and-account-settings) and [[API and Automation]].

@@ -1,6 +1,6 @@
 # API and Automation
 
-Release **0.2.6**, including additions made after 0.2.5. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.6/docs/api.md).
+Release **0.2.7**, including additions made after 0.2.5. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/api.md).
 
 ## Cookie authentication and permissions
 
@@ -44,4 +44,4 @@ The legacy synchronous `refresh` route waits for the same durable job and return
 
 Administrator PATCH `/api/users/{id}` can combine changed `role`, `is_active`, `password` and `group_ids`. Account changes, memberships and success audit commit together or roll back together. Omitted fields stay unchanged; `group_ids: []` removes memberships, while null/duplicate/unknown group IDs are rejected. Passwords require 12–256 characters. Existing separate password and membership endpoints remain supported.
 
-Export includes installed versions only and orders by `load_order`, name, then ID. Modset activity and audit support `limit`/`offset`; UI audit-category filtering is client-side.
+Export includes installed versions only and resolves the effective independent or parent-following sequence. Save complete sequences with `PUT /api/modsets/{id}/export-order` and `{ "mod_ids": [...] }`; duplicate IDs return 400, incomplete/stale sets or reordered parent entries return 409. `export_position` gives the 1-based final rank. Legacy numeric routes remain supported. Parent read access is required for child API access and exports; missing access returns 403. New clients use `parent_modset_id`, `confirm_parent_conflicts` and `order_mode` (`parent`/`independent`). See [[Parent and Child Modsets]]. Modset activity and audit support `limit`/`offset`; UI audit-category filtering is client-side.
