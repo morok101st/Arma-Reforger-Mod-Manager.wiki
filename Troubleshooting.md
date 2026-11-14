@@ -55,9 +55,9 @@ docker compose logs frontend --tail=200
 docker compose logs db --tail=200
 ```
 
-## Screenshots do not match installed 0.2.5
+## Screenshots do not match the installed version
 
-The wiki and repository describe release 0.2.6. The redesigned navigation and persistent individual checks are included in 0.2.6, not in 0.2.5. Update matching images to 0.2.6 to use them. See [[Changes since 0.2.5]] and [[Upgrading]].
+Compare your installed image tag with the version scope of the relevant chapter. Source-branch screenshots may show features that are not yet in published images; these differences are labeled. Reload browser tabs after updating the frontend. See [[Screenshots]], [[Upgrading]] and the [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases).
 
 ## A list failed or appears stale
 

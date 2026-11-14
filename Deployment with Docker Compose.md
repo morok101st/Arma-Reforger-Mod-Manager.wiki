@@ -11,7 +11,7 @@ The deployment baseline in Git is:
 
 This wiki intentionally follows those files.
 
-**Version scope:** these tracked examples install release **0.2.8**, including the redesign and persistent individual manual checks. See [[Changes since 0.2.5]] and [[Upgrading]].
+**Version scope:** these tracked examples install release **0.2.8**, including the redesign and persistent individual manual checks. See [[Upgrading]] for version-specific migration steps.
 
 ## 1. Prepare files
 

@@ -1,7 +1,6 @@
 ## ARMM Wiki
 
 - [[Home]]
-- [[Changes since 0.2.5]]
 - [[Screenshots]]
 - [[Workspace and Navigation]]
 - [[Modsets and Workflow]]

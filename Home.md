@@ -14,7 +14,7 @@ Practical operation of Arma Reforger Mod Manager: deployment, private modsets wi
 | Start using ARMM | [[Initial Setup After First Start]], [[Workspace and Navigation]], [[Modsets and Workflow]] |
 | Manage users and integrations | [[Administration]], [[Sync Access]], [[Discord Webhooks]], [[OIDC Login]], [[API and Automation]] |
 | Operate or upgrade | [[Architecture and Components]], [[Operations and Maintenance]], [[Upgrading]], [[Backup and Recovery]], [[Troubleshooting]] |
-| Review the redesign | [[Screenshots]], [[Changes since 0.2.5]] |
+| Review the interface and releases | [[Screenshots]], [Release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases) |
 
 ## Source of truth
 
