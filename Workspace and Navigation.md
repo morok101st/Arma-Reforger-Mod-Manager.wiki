@@ -1,6 +1,6 @@
 # Workspace and Navigation
 
-Release **0.2.6**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/user-guide.md) and [[Screenshots]].
+Release **0.2.8**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/user-guide.md) and [[Screenshots]].
 
 ## Daily workflow
 
@@ -35,3 +35,7 @@ Local login preserves the destination. With available same-tab storage, OIDC sto
 ## Recovery and keyboard controls
 
 Loading, empty lists and failed reads are distinct. **Retry** repeats the failed read, not the last successful write. Form errors retain drafts. Tab moves between controls; selects support arrows, Home/End, typeahead, Enter, Tab and Escape. Dialogs/mobile drawer contain focus and return it when closed. Use the account menu for theme, personal settings and Sign out.
+
+## Size and keyboard navigation
+
+Overview estimates installed modset size from Workshop metadata, including inherited mods and dependencies once per ID. Unknown sizes are marked; actual disk usage may differ. Focus a mod row and use Up/Down to navigate the displayed list. See [[Sync Access]] for app configuration exports.

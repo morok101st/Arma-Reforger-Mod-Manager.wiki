@@ -7,6 +7,7 @@
 - [[Modsets and Workflow]]
 - [[Parent and Child Modsets]]
 - [[Administration]]
+- [[Sync Access]]
 - [[Architecture and Components]]
 - [[Requirements]]
 - [[Environment Variables]]

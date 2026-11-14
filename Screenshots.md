@@ -1,6 +1,6 @@
 # Interface gallery
 
-These captures show the real current frontend with **fictional demonstration data**, not live accounts, Workshop metadata or production secrets. They describe **0.2.6** and must not be presented as screenshots of release 0.2.5. The ARMM logo is the existing application asset; no branding replacement was made.
+These captures show the **0.2.8** frontend with **fictional demonstration data**, not live accounts, Workshop metadata or production secrets. They include estimated size, the consolidated Modsets actions and administrator Sync access. Captures are generated from the release source using the read-only mocked API fixture below. The ARMM logo is the existing application asset.
 
 ## Workspace
 
@@ -18,13 +18,23 @@ The Workshop ID has its own copy action. Installed/latest comparison, checks and
 
 ![Modset management with ownership filters and row actions](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/modsets-dark.png)
 
-Names open the workspace; Edit combines name and group permissions. Duplicate/Delete live in additional actions.
+Names open the workspace; Edit combines name and group permissions. Edit, Export, Duplicate and Delete live in additional actions.
 
 ## Administration
 
 ![Administration Users section with focused section navigation](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/administration-dark.png)
 
 Users, Groups, Discord and Audit log are separate sections. Personal Account settings are accessed independently.
+
+## Sync access
+
+![Configured Sync access entries](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-access-dark.png)
+
+Only configured accesses are listed, with Edit, Download and Disable actions.
+
+![Sync access setup wizard review](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-wizard-dark.png)
+
+The wizard collects a modset, name and connection hints before final confirmation. This capture does not submit the wizard or create credentials.
 
 ## Light mode and mobile
 
@@ -36,4 +46,19 @@ The mobile browser opens as a drawer. These viewport captures demonstrate layout
 
 ## Reproduce the captures
 
-The [repository capture guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/screenshots.md#reproduce-the-captures) documents the Playwright tool, deterministic fixtures, viewport sizes and safeguards. The vector diagrams and all screenshot copies are synchronized with repository `docs/images`.
+From `frontend`, install the existing development dependencies and Chromium, start the frontend with the internal API base, then run the capture script in another terminal:
+
+```bash
+npm install
+npx playwright install --with-deps chromium
+VITE_API_BASE_URL=/api npm run dev
+```
+
+```bash
+cd frontend
+ARMM_DOCS_URL=http://localhost:5173 node scripts/capture-docs.cjs
+```
+
+The default output is `../docs/images` relative to the working directory; override with `ARMM_DOCS_OUTPUT`. The script intercepts all API reads, rejects mutations/unmocked external requests, fixes locale/timezone/viewport and uses deterministic example data. Desktop captures are 1440×1000; mobile is 390×844. Captures use the application's DOM/CSS, not hand-drawn UI mockups.
+
+`architecture.svg` and `manual-refresh.svg` are editable vector diagrams of code behavior. They complement the screenshots; they are not generated product illustrations. Keep wiki image copies synchronized when publishing documentation.

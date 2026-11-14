@@ -128,7 +128,7 @@ Once any administrator exists, the bootstrap variables do not overwrite that acc
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `0.2.7`
+- Current example value: `0.2.8`
 - Purpose:
   - selects the backend, frontend and Reforger CLI GHCR image tag in `docker-compose.example.yml`
 - Note:
@@ -210,4 +210,4 @@ In addition:
 
 ## Configuration reference
 
-Check supported settings in `backend/app/config.py` against `.env.example` and `docker-compose.example.yml`. Production overrides matter for diagnosis but must never be copied into public documentation. The current example tag 0.2.6 includes the redesigned UI and persistent manual jobs. These jobs add no new required variable; see [[Upgrading]].
+Check supported settings in `backend/app/config.py` against `.env.example` and `docker-compose.example.yml`. Production overrides matter for diagnosis but must never be copied into public documentation. The current example tag 0.2.8 includes the redesigned UI and persistent manual jobs. These jobs add no new required variable; see [[Upgrading]].

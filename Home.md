@@ -2,7 +2,7 @@
 
 Practical operation of Arma Reforger Mod Manager: deployment, private modsets with group grants, version checks, export and administration.
 
-**Version scope:** these pages describe **0.2.7**. The redesigned UI, URL navigation, resource recovery, atomic user editor and persistent individual manual checks are included in this release. Tracked GHCR examples select `0.2.7`. Parent/child modsets, binding inherited versions, parent-controlled ordering and Child mods first are available in 0.2.7. See [[Parent and Child Modsets]] and [[Upgrading]].
+**Version scope:** these pages describe **0.2.8**. This release adds administrator-managed Sync access with a setup wizard and saved configuration downloads, estimated modset size, corrected Workshop size extraction and consolidated Modset actions. Tracked GHCR examples select `0.2.8`. Parent/child modsets and scoped group rights remain supported. See [[Sync Access]], [[Parent and Child Modsets]] and [[Upgrading]].
 
 ![Current ARMM workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
 
@@ -12,13 +12,13 @@ Practical operation of Arma Reforger Mod Manager: deployment, private modsets wi
 | --- | --- |
 | Deploy | [[Requirements]], [[Environment Variables]], [[Deployment with Docker Compose]], [[Traefik and Reverse Proxy]] |
 | Start using ARMM | [[Initial Setup After First Start]], [[Workspace and Navigation]], [[Modsets and Workflow]] |
-| Manage users and integrations | [[Administration]], [[Discord Webhooks]], [[OIDC Login]], [[API and Automation]] |
+| Manage users and integrations | [[Administration]], [[Sync Access]], [[Discord Webhooks]], [[OIDC Login]], [[API and Automation]] |
 | Operate or upgrade | [[Architecture and Components]], [[Operations and Maintenance]], [[Upgrading]], [[Backup and Recovery]], [[Troubleshooting]] |
 | Review the redesign | [[Screenshots]], [[Changes since 0.2.5]] |
 
 ## Source of truth
 
-Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
+Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
 
 ## Operating principles
 

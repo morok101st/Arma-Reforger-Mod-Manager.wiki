@@ -1,6 +1,6 @@
 # Parent/Child modsets
 
-Available in **0.2.7**. Existing modsets remain independent after upgrading. See the [upgrade guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/upgrading.md) before deploying.
+Available in **0.2.7**. Existing modsets remain independent after upgrading. See the [upgrade guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/upgrading.md) before deploying.
 
 ## Using a common foundation
 

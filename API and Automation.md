@@ -1,47 +1,57 @@
-# API and Automation
+# API and automation
 
-Release **0.2.7**, including additions made after 0.2.5. The deployed authenticated `/api/docs` and `/api/openapi.json` are the exhaustive payload reference. See the [detailed API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.7/docs/api.md).
+This page describes **0.2.8**; see [release scope](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/changes-since-0.2.7.md). The authenticated OpenAPI schema at `/api/openapi.json` is the exhaustive route and payload reference for the deployed build.
 
-## Cookie authentication and permissions
+## Authentication and permissions
 
-The frontend proxies `/api/...`; `/api` redirects to `/api/docs`. Health and login/configuration/OIDC entry/callback flows do not require an existing session. Management data requires the signed HttpOnly `armm_session` cookie, not bearer tokens. Production uses HTTPS/Secure cookies and Origin validation for unsafe methods.
+The frontend proxies `/api/...`; `/api` redirects to authenticated `/api/docs`. Health and login/configuration/OIDC entry/callback flows are reachable without an existing session. Management routes require the signed HttpOnly `armm_session` cookie, not a bearer token. Production cookies require HTTPS. Origin validation applies to unsafe methods; a supplied Origin must match the deployment allowlist.
 
-Illustrative credentials only; replace them and protect the cookie jar:
+An illustrative login request (replace the example credentials; protect your cookie file):
 
 ```bash
-curl --fail-with-body --cookie-jar cookies.txt \
-  --header 'Content-Type: application/json' \
-  --data '{"username":"service-account","password":"replace-with-real-password"}' \
-  https://armm.example.com/api/auth/login
+curl --fail-with-body --cookie-jar cookies.txt   --header 'Content-Type: application/json'   --data '{"username":"service-account","password":"replace-with-real-password"}'   https://armm.example.com/api/auth/login
 
-curl --fail-with-body --cookie cookies.txt \
-  'https://armm.example.com/api/mods?modset_id=42'
+curl --fail-with-body --cookie cookies.txt   'https://armm.example.com/api/mods?modset_id=42'
 ```
 
-Use explicit API `modset_id` rather than relying on an account's active modset. Browser URLs use `modset` instead. Readers can view/export/duplicate/read job status; writers can edit/start checks; owners/admins manage grants/delete source modsets. Inaccessible modsets return 404, read-only writes 403 and invalid/disabled sessions 401. Service accounts are ordinary accounts with group grants.
+Use explicit `modset_id` for automation so another tab cannot change the intended context. Read/export/job-status requires read access; mod edits and refresh requests require write access; source-modset deletion and grant management require owner/admin access. Inaccessible modsets return 404; read-only writes return 403; invalid/disabled sessions return 401. A service account is an ordinary account with group grants, not a special API-token identity.
 
-## Main endpoint groups
+## Individual manual checks
 
-| Area | Routes |
-| --- | --- |
-| Auth | `/api/auth/login`, `/logout`, `/me`, `/config`, `/password`, `/theme`, `/oidc/login`, `/oidc/callback` under auth prefix |
-| Mods | `/api/mods`, `/api/mods/{mod_id}`; PATCH/DELETE accept `deactivate_orphan_dependencies=true` |
-| Manual checks | POST `/api/mods/{mod_id}/refresh`, POST `/api/mods/{mod_id}/refresh-job`, GET `/api/refresh-jobs`, POST `/api/refresh` |
-| Modsets | `/api/modsets`, `/api/modsets/{id}`, POST `activate`/`duplicate`, GET `export`/`activity`, PATCH `load-order` below a modset |
-| Groups | GET `/api/groups`; admin `/api/admin/groups`; PUT `/api/admin/users/{id}/groups`; GET/PUT `/api/modsets/{id}/group-permissions` |
-| Admin | `/api/users`, `/api/users/{id}`, `/api/users/{id}/password`, `/api/discord-webhooks`, webhook `test`, `/api/admin/modsets`, `/api/audit` |
-| Scheduler | GET `/api/scheduler/status` |
+```text
+POST /api/mods/{mod_id}/refresh-job?modset_id=42
+GET  /api/refresh-jobs?modset_id=42
+```
 
-Methods/payloads beyond these summaries are in OpenAPI. Group grants and historical Shared behavior are described in [[Modsets and Workflow]].
+The asynchronous POST returns 202 and the new or existing active job. Poll GET, match `mod_id`/`attempt`, and wait for `succeeded` or `failed`; then reread mod data as needed. Do not repeatedly POST to poll: a POST after a terminal state starts another attempt. Jobs are scoped by mod and modset. Failed/interrupted jobs permit a later explicit retry. Status includes timestamps and a retryable error, not raw provider exceptions.
 
-## Asynchronous individual checks
+`POST /api/mods/{mod_id}/refresh?modset_id=42` retains the synchronous 0.2.5 `ModRead` response and joins the same active job. Proxy/client timeouts may still affect this route; disconnecting does not cancel accepted work. The failure status stays 502 with a generic retryable message.
 
-POST `refresh-job` returns 202 with the new or active mod/modset attempt. Poll GET `refresh-jobs` until `succeeded` or `failed`; reread the mod after success. Do not poll with POST: after a terminal state it starts a new attempt. Status fields include attempt/state/timestamps/error; raw provider errors remain server-side.
+`POST /api/refresh?modset_id=42` is a separate synchronous bulk check of the authorized modset. Bulk/scheduled checks and metadata work after edits do not use the individual manual-job deduplication path. No manual check sends Discord update alerts. See [job lifecycle and upgrade](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/manual-refresh-upgrade.md).
 
-The legacy synchronous `refresh` route waits for the same durable job and returns `ModRead`; HTTP/proxy timeouts can still affect it. Disconnecting does not cancel accepted work. POST `/api/refresh` is a separate synchronous selected-modset bulk check. Only individual manual checks use the new deduplication path. Manual refreshes do not send Discord update alerts; scheduled runs at 10:00/19:00 use scraping only and send scoped/deduplicated alerts.
+## User administration
 
-## Atomic user updates
+Administrator `PATCH /api/users/{user_id}` accepts optional changed fields:
 
-Administrator PATCH `/api/users/{id}` can combine changed `role`, `is_active`, `password` and `group_ids`. Account changes, memberships and success audit commit together or roll back together. Omitted fields stay unchanged; `group_ids: []` removes memberships, while null/duplicate/unknown group IDs are rejected. Passwords require 12–256 characters. Existing separate password and membership endpoints remain supported.
+```json
+{
+  "role": "user",
+  "is_active": true,
+  "group_ids": [2, 3],
+  "password": "replace-with-real-password"
+}
+```
 
-Export includes installed versions only and resolves the effective independent or parent-following sequence. Save complete sequences with `PUT /api/modsets/{id}/export-order` and `{ "mod_ids": [...] }`; duplicate IDs return 400, incomplete/stale sets or reordered parent entries return 409. `export_position` gives the 1-based final rank. Legacy numeric routes remain supported. Parent read access is required for child API access and exports; missing access returns 403. New clients use `parent_modset_id`, `confirm_parent_conflicts` and `order_mode` (`parent`/`independent`). See [[Parent and Child Modsets]]. Modset activity and audit support `limit`/`offset`; UI audit-category filtering is client-side.
+Role, status, memberships, password and the success audit entry commit together; failure rolls them back. Omitted fields stay unchanged. An empty `group_ids` array removes memberships; null, duplicate or unknown IDs are rejected. Passwords require 12–256 characters. Password/role/status changes invalidate sessions as applicable; membership-only changes are enforced on subsequent requests without a password reset.
+
+Existing `PUT /api/admin/users/{user_id}/groups` and `PATCH /api/users/{user_id}/password` remain available. Group management is under `/api/admin/groups`; signed-in `/api/groups` exposes names and IDs. Owners/admins manage `/api/modsets/{modset_id}/group-permissions`.
+
+## Export and pagination
+
+Export uses `GET /api/modsets/{modset_id}/export`. Entries are `{modId, name, version}` and include only installed versions. Save a complete order with `PUT /api/modsets/{modset_id}/export-order` and `{ "mod_ids": ["FIRST_ID", "SECOND_ID"] }`. `export_position` in mod responses is the 1-based final position (null for uninstalled entries). Incomplete or stale lists return 409, duplicate IDs return 400, and following mode forbids changing relative parent order. See [parent/child modsets](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/parent-child-modsets.md) for permission and inheritance rules. Existing numeric `PATCH /api/modsets/{modset_id}/load-order` and per-mod `load_order` calls remain compatible.
+
+Modset activity and administrator audit reads support `limit`/`offset`. Audit category filters in the UI are client-side. Browser navigation uses `modset`, while the API uses `modset_id`; see [URL examples](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/user-guide.md#links-keyboard-access-and-recovery).
+
+## Sync access
+
+Version 0.2.8 adds export-only bearer keys and `armm-sync.json` with a server-generated `exportPath`. See [sync access](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md) for authentication, endpoints, import fields and parent/child permissions. Existing session-authenticated routes retain their permissions.
