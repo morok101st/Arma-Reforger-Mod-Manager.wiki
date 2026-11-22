@@ -19,7 +19,7 @@ Version health distinguishes Up to date, Update available, No installed version 
 
 ## Update safely
 
-See [[Upgrading]] before changing `ARMM_IMAGE_TAG`. Back up PostgreSQL and the matching `.env`, verify restoration, stop old backends and keep data volumes. Use the published tag `0.2.6` for the redesigned interface and persistent jobs. Reload browser tabs after updating. See [job compatibility/recovery](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/manual-refresh-upgrade.md).
+See [[Upgrading]] before changing `ARMM_IMAGE_TAG`. Back up PostgreSQL and the matching `.env`, verify restoration, stop old backends and keep data volumes. Use the same published tag for all ARMM images. The tracked examples select `1.0.0`. Reload browser tabs after updating. See [job compatibility/recovery](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/manual-refresh-upgrade.md).
 
 ```bash
 docker compose ps

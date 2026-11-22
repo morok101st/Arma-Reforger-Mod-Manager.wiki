@@ -1,6 +1,6 @@
 # Workspace and Navigation
 
-Release **0.2.8**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/user-guide.md) and [[Screenshots]].
+Release **1.0.0**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.0.0/docs/user-guide.md) and [[Screenshots]].
 
 ## Daily workflow
 
@@ -20,7 +20,7 @@ An individual manual check stays visible after reload or in another tab. Duplica
 
 ## ARMM version and release updates
 
-In builds from `main`, signed-in users can find the running ARMM version and a link to the GitHub repository at the bottom of the mod sidebar. On phones, select **Open mod list**. On pages without the sidebar, open the account menu. Local development builds show **Dev** and the build revision when available.
+Signed-in users can find the running ARMM version and a link to the GitHub repository at the bottom of the mod sidebar. On phones, select **Open mod list**. On pages without the sidebar, open the account menu. Local development builds show **Dev** and the build revision when available.
 
 Administrators on a stable build see **Update to v… available** when GitHub has a newer stable ARMM release. The link opens its release notes. The backend caches a successful release lookup for six hours. If GitHub is unreachable, the version and repository link remain available. Development builds omit the notice. The operator installs updates.
 

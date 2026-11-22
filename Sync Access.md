@@ -2,7 +2,7 @@
 
 Sync access lets a compatible sync app retrieve an explicitly released modset without an ARMM account. Administrators create and manage these accesses; regular users keep their existing session-authenticated API rights.
 
-**Version scope:** the core feature is available in **0.2.8**. The screenshots below show the current source on `main` ([97acf7e](https://github.com/morok101st/Arma-Reforger-Mod-Manager/commit/97acf7eba123c1f7bf1358e7a061c4a7427dcff2)), including the three-dot actions menu and permanent deletion. Those two additions are not part of the published 0.2.8 images. In 0.2.8, Edit, Download and Disable are separate row buttons.
+**Version scope:** Sync access was introduced in **0.2.8**. **1.0.0** adds the **More actions** menu and permanent deletion of a configured access. The screenshots below show those actions.
 
 All images use fictional accounts, modsets and server addresses. No live data, passwords or access keys are shown.
 
@@ -44,7 +44,7 @@ Only the final confirmation creates the access. **Cancel** discards the draft. I
 
 ## Edit, download or disable
 
-On the current `main` interface, open the row's **More actions** (three-dot) menu. In release 0.2.8, use the corresponding visible row buttons.
+In 1.0.0, open the row's **More actions** (three-dot) menu. In release 0.2.8, use the corresponding visible row buttons.
 
 ![Open three-dot menu containing Edit, Download, Disable and Delete for a configured sync access](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-main-actions.png)
 
@@ -63,7 +63,7 @@ Choose **More actions → Delete**. The confirmation names the access and explai
 
 ![Delete confirmation explaining that the key and connection settings are removed while the modset and mods are retained](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-main-delete.png)
 
-Use **Cancel** to retain the access. If deletion fails, the dialog stays open for retry. This differs from Disable, which keeps settings for later use. Permanent deletion is not included in the published 0.2.8 images.
+Use **Cancel** to retain the access. If deletion fails, the dialog stays open for retry. This differs from Disable, which keeps settings for later use. Permanent deletion is available starting in 1.0.0.
 
 ## Permissions and recovery
 
@@ -71,7 +71,7 @@ Child exports include binding parent versions and the effective export order. Ch
 
 Startup applies additive migrations `005_modset_sync_access` and `006_sync_configuration`. Existing 0.2.7 installations start with no accesses. Back up the database together with the matching `.env`; `ARMM_SECRET_KEY` protects saved key recovery.
 
-See the [release 0.2.8 import/API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), the [current source guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/sync-access.md), [[Upgrading]] and [[Backup and Recovery]].
+See the [release 0.2.8 import/API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), the [1.0.0 guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.0.0/docs/sync-access.md), [[Upgrading]] and [[Backup and Recovery]].
 
 ## Screenshot provenance
 
