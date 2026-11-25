@@ -1,12 +1,12 @@
 # Workspace and Navigation
 
-Release **1.0.0**. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.0.0/docs/user-guide.md) and [[Screenshots]].
+Current `main` interface. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/user-guide.md) and [[Screenshots]].
 
 ## Daily workflow
 
-1. Open **Workspace** and choose the **Active modset**. Export JSON and Add mod are in the context toolbar.
+1. Open **Workspace** and choose the **Active modset**. **Export Modset** and **Add mod** are in the context toolbar.
 2. Use Overview for Version health, Needs attention, Recently checked, Export order and the modset Changelog. Select a health category to filter the browser.
-3. Search by name/Workshop ID, or use **Show filters** for Status and Sort by. Open a mod to compare installed/latest versions, copy its Workshop ID, inspect dependencies or start Check updates. **Back to overview** returns to the summary.
+3. Search by name/Workshop ID, or use **Show filters** for the status **Filter** and **Sort by** (**Updates first** or **Name**). Open a mod to compare installed/latest versions, copy its Workshop ID, inspect dependencies or start Check updates. **Back to overview** returns to the summary.
 4. On phones, **Open mod list** opens the drawer. Selection, Escape, close or backdrop dismisses it.
 
 | Health label | Meaning |
@@ -36,7 +36,7 @@ See the [desktop and mobile examples](https://github.com/morok101st/Arma-Reforge
 /?view=account&modset=42
 ```
 
-Sections are `users`, `groups`, `discord`, `audit`. Reload and Back/Forward retain the view and explicit selection. Existing Discord links remain valid. URLs grant no permission and do not change the stored default modset; search/filter/sort and unsaved drafts are not encoded. The API uses `modset_id`, not browser parameter `modset`.
+Sections are `users`, `groups`, `discord`, `sync`, `audit`. Reload and Back/Forward retain the view and explicit selection. Existing Discord links remain valid. URLs grant no permission and do not change the stored default modset; search/filter/sort and unsaved drafts are not encoded. The API uses `modset_id`, not browser parameter `modset`.
 
 Local login preserves the destination. With available same-tab storage, OIDC stores the local destination for up to 15 minutes and restores it once after callback. Missing/inaccessible targets show recovery rather than another mod.
 

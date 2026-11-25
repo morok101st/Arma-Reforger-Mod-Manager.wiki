@@ -1,4 +1,3 @@
-/** Wiki captures: real ARMM main UI, synthetic GET-only fixture. Adapted from frontend/scripts/capture-docs.cjs at 97acf7e. */
 /** Capture the real frontend with synthetic API data; never contact a live API. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -17,7 +16,7 @@ const sets = ['Everon Operations', 'Training Server', 'Weekend Testing'].map((na
 }));
 sets[0].child_modsets_count = 1;
 sets[1].parent_modset_id = 1; sets[1].parent_modset_name = sets[0].name;
-const syncAccess = { modset_id: 1, modset_name: sets[0].name, parent_modset_id: null, parent_modset_name: null, owner_username: 'demo-admin', created_by: 'demo-admin', enabled: true, usable: true, downloadable: true, key_available: true, created_at: stamp, last_used_at: stamp, base_url: 'https://armm.example.com', configuration: {name: 'Community Server', baseUrl: 'https://armm.example.com', gameServer: {host: 'gameserver.example.com', port: 2001, passwordRequired: true}} };
+const syncAccess = { modset_id: 1, modset_name: sets[0].name, parent_modset_id: null, parent_modset_name: null, owner_username: 'demo-admin', created_by: 'demo-admin', enabled: true, usable: true, can_enable: true, downloadable: true, key_available: true, created_at: stamp, last_used_at: stamp, base_url: 'https://armm.example.com', configuration: {name: 'Community Server', baseUrl: 'https://armm.example.com', gameServer: {host: 'gameserver.example.com', port: 2001, passwordRequired: true}} };
 const names = ['Field Operations Core', 'Terrain Objects', 'Radio Equipment', 'Vehicle Collection', 'Training Utilities', 'Mission Templates'];
 const ids = names.map((_, i) => `DE0000000000000${i + 1}`);
 const mods = names.map((name, i) => ({
@@ -49,10 +48,16 @@ const mods = names.map((name, i) => ({
     });
     await context.route('**/api/**', async route => {
       const req = route.request(), url = new URL(req.url()), p = url.pathname.replace(/^\/api/, '');
-      assert.equal(req.method(), 'GET', 'Documentation captures must not submit mutations');
+      if (req.method() !== 'GET') {
+        errors.push('Unexpected mutation: ' + req.method() + ' ' + p);
+        return route.abort();
+      }
       let data;
       if (p === '/auth/config') data = { local_login_enabled: true, oidc_enabled: true };
       else if (p === '/auth/me') data = user;
+      else if (p === '/release-status') data = {
+        version: '1.0.0', revision: null, repository_url: 'https://github.com/morok101st/Arma-Reforger-Mod-Manager', update: null,
+      };
       else if (p === '/modsets' || p === '/admin/modsets') data = sets;
       else if (p === '/mods') data = mods;
       else if (p === '/refresh-jobs') data = [];

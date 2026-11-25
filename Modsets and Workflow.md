@@ -17,7 +17,7 @@ Administrators have emergency access without changing ownership. See the [group 
 
 ## Management and duplication
 
-The Modsets page supports name/owner search and All/Owned by me/With group access filters. A name opens the workspace. More actions contains Edit, Export, Duplicate and Delete. Edit combines name and group permissions; Export downloads the installed mod list. Copies receive ` (copy)` and start without group grants or inherited webhook scope membership. Non-empty modsets can be deleted after confirmation; the last remaining modset is protected.
+The Modsets page supports search by name or owner. A name opens the workspace. More actions contains Edit, Export, Duplicate and Delete. Edit combines name and group permissions; Export downloads the installed mod list. Copies receive ` (copy)` and start without group grants or inherited webhook scope membership. Non-empty modsets can be deleted after confirmation; the last remaining modset is protected.
 
 ## Installed versions, dependencies and export
 

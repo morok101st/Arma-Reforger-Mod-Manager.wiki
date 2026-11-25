@@ -2,13 +2,13 @@
 
 Sync access lets a compatible sync app retrieve an explicitly released modset without an ARMM account. Administrators create and manage these accesses; regular users keep their existing session-authenticated API rights.
 
-**Version scope:** Sync access was introduced in **0.2.8**. **1.0.0** adds the **More actions** menu and permanent deletion of a configured access. The screenshots below show those actions.
+**Version scope:** Sync access was introduced in **0.2.8**. **1.0.0** added permanent deletion. The screenshots and lifecycle actions below show current `main`.
 
 All images use fictional accounts, modsets and server addresses. No live data, passwords or access keys are shown.
 
 ## Overview
 
-Open **Administration → Sync access**. Only configured accesses are listed; this is not another list of all modsets. Search by access name, modset or server, or filter by status. **Create sync access** starts the setup wizard. There is at most one access per modset, including disabled accesses.
+Open **Administration → Sync access**. The overview lists configured accesses, including disabled and blocked entries. **Create sync access** starts the setup wizard. There is at most one access per modset, including disabled accesses.
 
 ![Sync access overview showing one configured Community Server access, its connection, status and last use](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-main-overview.png)
 
@@ -42,22 +42,24 @@ Check the name, modset, ARMM URL and optional game server details. Confirm that 
 
 Only the final confirmation creates the access. **Cancel** discards the draft. If saving fails, entered values remain available for correction and retry.
 
-## Edit, download or disable
+## Manage an access
 
-In 1.0.0, open the row's **More actions** (three-dot) menu. In release 0.2.8, use the corresponding visible row buttons.
+Open the row's **More actions** (three-dot) menu.
 
-![Open three-dot menu containing Edit, Download, Disable and Delete for a configured sync access](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-main-actions.png)
+![Open three-dot menu containing Edit, Download, Disable, Renew key and Delete for a configured sync access](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/sync-main-actions.png)
 
 - **Edit** reopens the wizard with saved values. Changes to the name, URL or server hints preserve the key. The assigned modset stays fixed.
 - **Download** creates `armm-sync.json` for import in the compatible app. Repeated downloads use the same current key. Download and re-import after changing connection details; old files keep their previous settings.
-- **Disable** asks for confirmation and blocks exports and configuration downloads while retaining the entry and settings. To enable it again, edit the access and explicitly replace its key.
-- **Delete** is available on current `main` only; see below.
+- **Disable** blocks exports and configuration downloads while keeping the settings and key.
+- **Enable** resumes access with the same key if the original authorization still applies. Existing configurations can reconnect.
+- **Renew key** invalidates the previous key. Download and import the new configuration. Disabled access stays disabled until you select **Enable**.
+- **Delete** permanently removes the saved access after confirmation.
 
 The import file contains `format`, `formatVersion`, `name`, `armm.baseUrl`, `armm.modsetId`, `armm.exportPath` and `armm.accessKey`, plus optional `gameServer.host`, `port` and `passwordRequired`. The app uses the imported export path and sends the key in an Authorization Bearer header. Keep the file private: anyone possessing it can read the released modset export.
 
-Explicit key replacement invalidates previous app configurations. Merely editing connection settings does not rotate the key. Older entries marked **Setup needed** can be completed with **Finish setup**, supplying their existing key once or explicitly replacing it.
+Explicit key replacement invalidates previous app configurations. Merely editing connection settings does not rotate the key. Older entries marked **Setup needed** can be completed with **Finish setup**, supplying their existing key once or using **Renew key** from the row menu.
 
-## Permanently delete an access — current main
+## Permanently delete an access
 
 Choose **More actions → Delete**. The confirmation names the access and explains the effect. **Delete permanently** removes its key and saved settings, invalidates existing app configurations and makes the modset eligible for a new access. The modset itself, its mods and its parent/child relationship are preserved.
 
@@ -67,15 +69,15 @@ Use **Cancel** to retain the access. If deletion fails, the dialog stays open fo
 
 ## Permissions and recovery
 
-Child exports include binding parent versions and the effective export order. Changing or detaching the parent disables the access. Every export requires an active issuing administrator. Keys cannot edit data, start refreshes, read other modsets or directly export the parent.
+Child exports include binding parent versions and the effective export order. Changing or detaching the parent disables the access. Every export requires an active issuing administrator. Renew the key if the original authorization no longer applies, then enable the access if it is disabled. Keys cannot edit data, start refreshes, read other modsets or directly export the parent.
 
 Startup applies additive migrations `005_modset_sync_access` and `006_sync_configuration`. Existing 0.2.7 installations start with no accesses. Back up the database together with the matching `.env`; `ARMM_SECRET_KEY` protects saved key recovery.
 
-See the [release 0.2.8 import/API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), the [1.0.0 guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.0.0/docs/sync-access.md), [[Upgrading]] and [[Backup and Recovery]].
+See the [release 0.2.8 import/API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), the [current import and API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/sync-access.md), [[Upgrading]] and [[Backup and Recovery]].
 
 ## Screenshot provenance
 
-Captured from the real ARMM React interface on `main` at `97acf7e`, in dark mode, with deterministic fictional GET-only API responses. Overview/menu captures use a 1440×1000 viewport; wizard and confirmation images capture the dialog itself for readability. No credentials are generated and no writes reach a live API. These are application screenshots, not generated mockups.
+Captured from the real ARMM React interface on `main` at `d8c6996`, in dark mode, with deterministic fictional GET-only API responses. Overview/menu captures use a 1440×1000 viewport; wizard and confirmation images capture the dialog itself for readability. No credentials are generated and no writes reach a live API. These are application screenshots, not generated mockups.
 
 The reproducible [capture script](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/tools/capture-sync-access.cjs) is stored with this wiki. With Playwright/Chromium installed, run it against a local frontend started with `VITE_API_BASE_URL=/api`:
 

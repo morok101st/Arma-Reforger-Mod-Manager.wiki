@@ -1,6 +1,6 @@
 # API and automation
 
-This page describes **0.2.8**; see [release scope](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/changes-since-0.2.7.md). The authenticated OpenAPI schema at `/api/openapi.json` is the exhaustive route and payload reference for the deployed build.
+This page describes current `main`. See the [repository API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/api.md). The authenticated OpenAPI schema at `/api/openapi.json` is the exhaustive route and payload reference for the deployed build.
 
 ## Authentication and permissions
 
@@ -54,4 +54,4 @@ Modset activity and administrator audit reads support `limit`/`offset`. Audit ca
 
 ## Sync access
 
-Version 0.2.8 adds export-only bearer keys and `armm-sync.json` with a server-generated `exportPath`. See [sync access](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md) for authentication, endpoints, import fields and parent/child permissions. Existing session-authenticated routes retain their permissions.
+Version 0.2.8 adds export-only bearer keys and `armm-sync.json` with a server-generated `exportPath`. Current `main` separates re-enabling access with the existing key from key renewal. See [sync access](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/sync-access.md) for authentication, endpoints, import fields and parent/child permissions. Existing session-authenticated routes retain their permissions.
