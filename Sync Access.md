@@ -2,7 +2,7 @@
 
 Sync access lets a compatible sync app retrieve an explicitly released modset without an ARMM account. Administrators create and manage these accesses; regular users keep their existing session-authenticated API rights.
 
-**Version scope:** Sync access was introduced in **0.2.8**. **1.0.0** added permanent deletion. The screenshots and lifecycle actions below show current `main`.
+**Version scope:** Sync access was introduced in **0.2.8**. **1.0.0** added permanent deletion. The screenshots and lifecycle actions below show **1.1.0**.
 
 All images use fictional accounts, modsets and server addresses. No live data, passwords or access keys are shown.
 

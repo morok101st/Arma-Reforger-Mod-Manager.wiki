@@ -2,7 +2,7 @@
 
 Practical operation of Arma Reforger Mod Manager: deployment, private modsets with group grants, version checks, export and administration.
 
-**Current release: 1.0.0.** The workspace shows the running ARMM version and administrator update notices. Administrators can permanently delete configured Sync accesses. Tracked GHCR examples select `1.0.0`. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.0.0), [[Sync Access]] and [[Upgrading]].
+**Current release: 1.1.0.** Includes the redesigned workspace and administration, group modset grants and separate Sync access lifecycle actions. Tracked GHCR examples select `1.1.0`. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.0), [[Sync Access]] and [[Upgrading]].
 
 ![Current ARMM workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
 
@@ -18,7 +18,7 @@ Practical operation of Arma Reforger Mod Manager: deployment, private modsets wi
 
 ## Source of truth
 
-Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.0.0/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
+Documentation is checked against code, `.env.example` and `docker-compose.example.yml`, never production secrets or local routing overrides. The [repository documentation index](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v1.1.0/docs/README.md) links the detailed handbooks. Historical release notes describe their release; `main` docs may include unreleased work.
 
 ## Operating principles
 
