@@ -1,6 +1,6 @@
 # Upgrading ARMM
 
-Tracked image examples select **1.1.0**. From 1.0.0, keep your PostgreSQL volume and `ARMM_SECRET_KEY`, set `ARMM_IMAGE_TAG=1.1.0`, then pull and recreate the ARMM services. No new database migration or required environment variable is introduced. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.0).
+Tracked image examples select **1.1.1**. From 1.1.0, keep your PostgreSQL volume and `ARMM_SECRET_KEY`, set `ARMM_IMAGE_TAG=1.1.1`, then pull and recreate the ARMM services. No new database migration or required environment variable is introduced. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.1).
 
 | Starting point | Changes requiring attention | Detailed guide |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Tracked image examples select **1.1.0**. From 1.0.0, keep your PostgreSQL volume
 | 0.2.7 → 0.2.8 | Administrator-managed Sync access with saved configuration/encrypted keys. Additive migrations `005_modset_sync_access` and `006_sync_configuration`; existing modsets, groups, sessions and exports are retained. | [Sync access](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/releases/0.2.8.md) |
 | 0.2.8 → 1.0.0 | ARMM version and release notices, Sync access deletion and security updates. No new migration. | [Release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.0.0) |
 | 1.0.0 → 1.1.0 | Redesigned workspace and administration, group grant visibility and separate Sync access lifecycle actions. No new migration. | [Release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.0) |
+| 1.1.0 → 1.1.1 | Export order drag-and-drop and Workspace refinements. No new migration. | [Release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.1) |
 
 The redesign, URL navigation, resource recovery and atomic user update add no schema migration. Persistent manual jobs add `002_mod_refresh_jobs`; it runs automatically at startup. No new required environment variables or additional service is needed.
 

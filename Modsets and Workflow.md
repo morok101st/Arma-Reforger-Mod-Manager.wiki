@@ -23,7 +23,7 @@ The Modsets page supports search by name or owner. A name opens the workspace. M
 
 No installed version is intentional and excluded from exports. Setting an installed version can automatically track dependencies; required active dependencies cannot be removed without handling their dependents. Removing/deactivating a parent can offer to deactivate orphaned dependency-origin mods.
 
-Use **Overview → Export order** for top/up/down/bottom movement and consecutive position numbers. Changes save automatically. Child modsets can follow parent order and insert local mods, or keep an independent order. Browser sorting never changes the exported sequence. Export includes installed versions as `modId`, `name`, `version`. Numeric API fields remain compatible. See [[Parent and Child Modsets]].
+Open **Overview → Export order** and drag the grip beside a position on desktop, or use the top, up, down and bottom buttons. Position numbers show the export sequence. Changes save automatically. Child modsets can follow parent order and insert local mods, or keep an independent order. Browser sorting never changes the exported sequence. Export includes installed versions as `modId`, `name`, `version`. Numeric API fields remain compatible. See [[Parent and Child Modsets]].
 
 A production modset and a separate testing copy allow changes without altering the production installed-version/order choices. Configure Discord scopes explicitly for new copies. See the [full user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/user-guide.md).
 
