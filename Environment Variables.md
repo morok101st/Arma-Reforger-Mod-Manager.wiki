@@ -195,6 +195,12 @@ Once any administrator exists, the bootstrap variables do not overwrite that acc
 - Purpose:
   - claim stored as optional email metadata for OIDC users
 
+### `OIDC_GROUP_MAPPING`
+
+- Default: `{}`
+- Example: `'{"ARMM Dev Freeplay":"Freeplay"}'`
+- Maps identity-provider group names to existing ARMM group names. Names are case-sensitive. ARMM reads the `groups` array from the verified ID token and updates OIDC memberships at sign-in. See [[OIDC Login#match-authentik-groups-to-armm-groups|OIDC Login]]. This option requires a source build containing the group mapping feature.
+
 ## Variables used by `docker-compose.example.yml`
 
 The example compose file consumes the same variable set and maps them into the containers.

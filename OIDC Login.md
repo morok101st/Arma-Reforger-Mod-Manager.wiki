@@ -48,6 +48,17 @@ OIDC_USERNAME_CLAIM=preferred_username
 OIDC_EMAIL_CLAIM=email
 ```
 
+## Match Authentik groups to ARMM groups
+
+Group matching is available in source builds containing the feature. The published 1.1.1 images do not include it.
+
+1. In ARMM, identify a destination group and give it **Read** or **Write** access to the relevant modset.
+2. In Authentik, edit the OAuth2/OIDC provider under **Applications → Providers**. In **Advanced protocol settings**, select the built-in **OpenID 'profile'** scope mapping and enable **Include claims in ID token**. Keep `profile` in ARMM's requested scopes.
+3. Set `OIDC_GROUP_MAPPING='{"ARMM Dev Freeplay":"Freeplay"}'` in the local ARMM `.env` and recreate the backend. The provider group is on the left and the exact ARMM group name is on the right.
+4. Add the user to the Authentik group. After the user's next OIDC sign-in, check for the **OIDC** label under **Administration → Groups** in ARMM.
+
+The built-in `profile` mapping returns a `groups` array. To inspect it, open **Customization → Property Mappings** and turn off **Hide managed mappings**. Manual memberships stay independent, and modset permissions remain managed in ARMM. See the [configuration and troubleshooting guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/oidc-group-mapping.md).
+
 ## Return to the requested page
 
 On current `main`, local login preserves the URL. Before OIDC redirect, the frontend stores the local destination in same-tab session storage for up to 15 minutes and restores it once on return when storage is available. Permissions still apply; missing targets show recovery. This does not change the provider callback URI.
