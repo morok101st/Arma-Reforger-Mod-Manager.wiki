@@ -50,7 +50,7 @@ OIDC_EMAIL_CLAIM=email
 
 ## Match Authentik groups to ARMM groups
 
-Group matching is available in source builds containing the feature. The published 1.1.1 images do not include it.
+Group matching is available from ARMM 1.1.2.
 
 1. In ARMM, identify a destination group and give it **Read** or **Write** access to the relevant modset.
 2. In Authentik, edit the OAuth2/OIDC provider under **Applications → Providers**. In **Advanced protocol settings**, select the built-in **OpenID 'profile'** scope mapping and enable **Include claims in ID token**. Keep `profile` in ARMM's requested scopes.

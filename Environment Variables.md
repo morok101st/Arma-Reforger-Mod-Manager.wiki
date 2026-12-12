@@ -128,7 +128,7 @@ Once any administrator exists, the bootstrap variables do not overwrite that acc
 
 ### `ARMM_IMAGE_TAG`
 
-- Current example value: `1.1.1`
+- Current example value: `1.1.2`
 - Purpose:
   - selects the backend, frontend and Reforger CLI GHCR image tag in `docker-compose.example.yml`
 - Note:
@@ -199,7 +199,7 @@ Once any administrator exists, the bootstrap variables do not overwrite that acc
 
 - Default: `{}`
 - Example: `'{"ARMM Dev Freeplay":"Freeplay"}'`
-- Maps identity-provider group names to existing ARMM group names. Names are case-sensitive. ARMM reads the `groups` array from the verified ID token and updates OIDC memberships at sign-in. See [[OIDC Login#match-authentik-groups-to-armm-groups|OIDC Login]]. This option requires a source build containing the group mapping feature.
+- Maps identity-provider group names to existing ARMM group names. Names are case-sensitive. ARMM reads the `groups` array from the verified ID token and updates OIDC memberships at sign-in. See [[OIDC Login#match-authentik-groups-to-armm-groups|OIDC Login]]. Available from ARMM 1.1.2.
 
 ## Variables used by `docker-compose.example.yml`
 

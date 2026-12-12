@@ -2,7 +2,7 @@
 
 Practical operation of Arma Reforger Mod Manager: deployment, private modsets with group grants, version checks, export and administration.
 
-**Current release: 1.1.1.** Adds desktop drag-and-drop for export order, simplifies mod version controls and improves the compact Workspace overview. Tracked GHCR examples select `1.1.1`. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.1), [[Sync Access]] and [[Upgrading]].
+**Current release: 1.1.2.** Adds optional OIDC group matching for modset access. Tracked GHCR examples select `1.1.2`. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.2) and [[Upgrading]].
 
 ![Current ARMM workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
 
