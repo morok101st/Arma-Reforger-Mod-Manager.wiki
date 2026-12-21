@@ -1,6 +1,6 @@
 # Workspace and Navigation
 
-Current `main` interface. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/user-guide.md) and [[Screenshots]].
+Includes a preview of the development workspace. See the [complete user guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/user-guide.md) and [[Screenshots]].
 
 ## Daily workflow
 
@@ -17,6 +17,16 @@ Current `main` interface. See the [complete user guide](https://github.com/morok
 | No latest version | Installed version exists but no latest version is available. Included in Needs attention. |
 
 An individual manual check stays visible after reload or in another tab. Duplicate requests for the same mod/modset join its queued/running attempt. Failure/interruption allows an explicit retry; network status errors reconnect automatically. See [[Operations and Maintenance]] and [[API and Automation]].
+
+### Reviewing mod updates
+
+**Development feature.** In Overview, **Review updates** appears next to **Export Modset** when you can edit the active modset and at least one installed mod has a newer known version that can be changed there.
+
+1. Open **Review updates** to compare each installed version with its target version.
+2. Leave the updates you want selected. Clear individual checkboxes or use **Deselect all** and pick the mods you want.
+3. Select **Update 3 mods**, or the equivalent button for your selection, to save the versions together. If the versions changed while the dialog was open, review the refreshed list and confirm again.
+
+Inherited versions are managed in the parent modset. Entries with **No installed version** stay outside the selection. ARMM updates the recorded versions used by modset export. The game server downloads and installs the mods separately. [Dialog screenshot](https://github.com/morok101st/Arma-Reforger-Mod-Manager/wiki/Screenshots#reviewing-mod-updates).
 
 ## ARMM version and release updates
 

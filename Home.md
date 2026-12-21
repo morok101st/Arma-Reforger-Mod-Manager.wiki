@@ -4,7 +4,9 @@ Practical operation of Arma Reforger Mod Manager: deployment, private modsets wi
 
 **Current release: 1.1.3.** Shows Workshop versions for dependencies while Reforger checks run. Tracked GHCR examples select `1.1.3`. See [release notes](https://github.com/morok101st/Arma-Reforger-Mod-Manager/releases/tag/v1.1.3) and [[Upgrading]].
 
-![Current ARMM workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
+![Development workspace with fictional demo data](https://raw.githubusercontent.com/wiki/morok101st/Arma-Reforger-Mod-Manager/images/workspace-dark.png)
+
+*Development preview with fictional demonstration data.*
 
 ## Find a task
 
