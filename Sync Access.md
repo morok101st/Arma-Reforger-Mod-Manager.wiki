@@ -69,9 +69,9 @@ Use **Cancel** to retain the access. If deletion fails, the dialog stays open fo
 
 ## Permissions and recovery
 
-Child exports include binding parent versions and the effective export order. Changing or detaching the parent disables the access. Every export requires an active issuing administrator. Renew the key if the original authorization no longer applies, then enable the access if it is disabled. Keys cannot edit data, start refreshes, read other modsets or directly export the parent.
+Child exports include inherited parent mods, binding parent versions and the effective export order. Attaching, changing or detaching a parent keeps the key valid and the next export reflects the new contents. The key belongs to the modset and keeps working if the issuing administrator is disabled, demoted or deleted. Administrators can disable access or renew its key. Keys grant read access to that modset’s export only.
 
-Startup applies additive migrations `005_modset_sync_access` and `006_sync_configuration`. Existing 0.2.7 installations start with no accesses. Back up the database together with the matching `.env`; `ARMM_SECRET_KEY` protects saved key recovery.
+Startup applies additive migrations `005_modset_sync_access`, `006_sync_configuration` and `008_sync_access_without_user`. The latter requires renewal for older keys whose creator was missing, disabled or no longer an administrator at upgrade time. If an earlier release disabled an access after a parent change, use **Enable** to restore it once any required renewal is complete. Existing 0.2.7 installations start with no accesses. Back up the database together with the matching `.env`; `ARMM_SECRET_KEY` protects saved key recovery.
 
 See the [release 0.2.8 import/API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/v0.2.8/docs/sync-access.md), the [current import and API guide](https://github.com/morok101st/Arma-Reforger-Mod-Manager/blob/main/docs/sync-access.md), [[Upgrading]] and [[Backup and Recovery]].
 

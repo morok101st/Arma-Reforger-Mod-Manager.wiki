@@ -20,7 +20,7 @@ An individual manual check stays visible after reload or in another tab. Duplica
 
 ### Reviewing mod updates
 
-**Development feature.** In Overview, **Review updates** appears next to **Export Modset** when you can edit the active modset and at least one installed mod has a newer known version that can be changed there.
+In Overview, **Review updates** appears next to **Export Modset** when you can edit the active modset and at least one installed mod has a newer known version that can be changed there.
 
 1. Open **Review updates** to compare each installed version with its target version.
 2. Leave the updates you want selected. Clear individual checkboxes or use **Deselect all** and pick the mods you want.
